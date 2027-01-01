@@ -7,556 +7,347 @@
   <title>Ост-Индский Хаб — Вишлист для своих</title>
   <style>
     :root {
+      /* Палитра настольной игры «Ост-Индская компания» */
       --parchment: #f0e2c8;
       --parchment-light: #f8f0df;
       --parchment-dark: #dfd0b0;
-      --teal: #1f4347;
-      --teal-dark: #153033;
-      --wood: #3b2c20;
-      --wood-muted: #6b5644;
-      --copper: #b85d34;
-      --gold: #c99738;
-      --sale: #1f7a46;
+      --teal: #1f4347;          /* Тёмно-бирюзовый планшет / океан */
+      --teal-hover: #2a595f;
+      --wood: #3b2c20;          /* Тёмный орех / текст */
+      --wood-muted: #6b5644;    /* Приглушённая сепия */
+      --copper: #b85d34;        /* Терракота / сургуч / карточки ролей */
+      --gold: #c99738;          /* Латунь / золотые монеты */
+      --spice-green: #3d6e4c;   /* Зелёный товар (чай/специи) */
       --danger: #9e2a2b;
       --border: #bfa882;
-      --shadow: 0 8px 24px rgba(59, 44, 32, 0.14);
+      --shadow: 0 4px 12px rgba(59, 44, 32, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(-10px) scaleY(0.96); }
-      to { opacity: 1; transform: translateY(0) scaleY(1); }
-    }
-
     body {
       font-family: Georgia, "Times New Roman", serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 250, 235, 0.72), transparent 58%),
-        radial-gradient(circle at 82% 88%, rgba(191, 168, 130, 0.38), transparent 58%),
+        radial-gradient(circle at 20% 10%, rgba(255, 250, 235, 0.7), transparent 60%),
+        radial-gradient(circle at 80% 90%, rgba(191, 168, 130, 0.35), transparent 60%),
         var(--parchment);
       color: var(--wood);
       min-height: 100vh;
       padding: 16px;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: none;
-      min-height: calc(100vh - 32px);
-      display: grid;
-      grid-template-columns: clamp(220px, 14vw, 330px) minmax(0, 1fr) clamp(260px, 17vw, 380px);
-      gap: clamp(14px, 1.4vw, 26px);
-      align-items: stretch;
-      animation: slideInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
-    /* Левое вертикальное меню */
-    .left-rail {
-      height: 100%;
-      background: var(--teal);
-      color: var(--parchment-light);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: clamp(14px, 1.2vw, 22px);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      animation: slideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .brand {
-      font-size: clamp(18px, 1.25vw, 24px);
-      font-weight: bold;
-      color: var(--gold);
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(201, 151, 56, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .sync-dot { font-family: system-ui, sans-serif; font-size: 12px; color: #86efac; font-weight: 600; }
-    .rail-label {
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(248, 240, 223, 0.65);
-    }
-
-    .tabs { display: flex; flex-direction: column; gap: 7px; }
-    .tab-btn {
-      position: relative;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: left;
-      background: rgba(248, 240, 223, 0.08);
-      color: var(--parchment-light);
-      border: 1px solid rgba(201, 151, 56, 0.35);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: clamp(14px, 0.95vw, 17px);
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .tab-btn:hover { transform: translateX(5px); background: rgba(248, 240, 223, 0.18); border-color: var(--gold); }
-    .tab-btn.active { background: var(--gold); color: var(--wood); border-color: var(--parchment-light); transform: translateX(4px); }
-
-    .rail-future {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(201, 151, 56, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      color: rgba(248, 240, 223, 0.72);
-    }
-    .future-item { padding: 8px 11px; border-radius: 8px; background: rgba(0, 0, 0, 0.18); border: 1px dashed rgba(201, 151, 56, 0.3); }
-
-    /* Центральная область */
-    .main-col { min-width: 0; height: 100%; display: flex; flex-direction: column; gap: 16px; }
-
-    .section-head {
+    /* Шапка: слева вверху меню вкладок, справа — статус и вход */
+    header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: rgba(248, 240, 223, 0.8);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--teal);
+      gap: 14px;
+      background: var(--teal);
+      color: var(--parchment-light);
+      padding: 12px 18px;
       border-radius: 12px;
-      padding: 14px 20px;
+      border: 2px solid var(--gold);
       box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
-    .section-head-left { display: flex; align-items: baseline; gap: 12px; }
-    .section-head h1 { font-size: clamp(24px, 1.8vw, 34px); color: var(--teal); }
-    .section-count { font-family: system-ui, sans-serif; font-size: 13px; color: var(--wood-muted); }
 
-    .sort-bar {
+    .nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      margin-right: 6px;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .sync-dot {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      color: #a7f3d0;
+      font-weight: normal;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: rgba(248, 240, 223, 0.1);
+      color: var(--parchment-light);
+      border: 1px solid rgba(201, 151, 56, 0.45);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(248, 240, 223, 0.22);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--wood);
+      border-color: var(--parchment-light);
+    }
+
+    .auth-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .user-badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--parchment-light);
+      border: 1px solid rgba(201, 151, 56, 0.4);
+    }
+
+    input, select, button {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    input, select {
+      background: var(--parchment-light);
+      color: var(--wood);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+
+    input::placeholder { color: var(--wood-muted); }
+
+    .btn {
+      background: var(--copper);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn.secondary { background: #5c4b3c; color: var(--parchment-light); }
+    .btn.teal { background: var(--teal); color: var(--parchment-light); }
+    .btn.danger { background: var(--danger); font-size: 12px; padding: 4px 8px; }
+
+    /* Панель админа */
+    .admin-panel {
+      display: none;
+      background: var(--parchment-light);
+      border: 2px dashed var(--copper);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .admin-panel.open { display: block; }
+    .admin-panel h3 {
+      font-size: 16px;
+      color: var(--copper);
+      margin-bottom: 10px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .form-row input { flex: 1 1 160px; }
+
+    /* Заголовок текущей вкладки */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .section-head h1 { font-size: 24px; color: var(--teal); }
+    .section-count {
       font-family: system-ui, sans-serif;
       font-size: 13px;
       color: var(--wood-muted);
     }
 
-    input, select, button { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; border-radius: 9px; }
-    input, select {
-      background: var(--parchment-light);
-      color: var(--wood);
-      border: 1px solid var(--border);
-      padding: 8px 11px;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31, 67, 71, 0.14); }
-
-    .btn {
-      position: relative;
-      overflow: hidden;
-      background: var(--copper);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.18s ease, filter 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn:active { transform: translateY(0) scale(0.98); }
-    .btn.secondary { background: #5c4b3c; color: var(--parchment-light); }
-    .btn.teal { background: var(--teal); color: var(--parchment-light); }
-    .btn.gold { background: var(--gold); color: var(--wood); }
-    .btn.danger { background: var(--danger); font-size: 12px; padding: 5px 10px; }
-    .btn.sm { padding: 6px 10px; font-size: 12px; }
-
-    .admin-panel {
-      display: none;
-      background: var(--parchment-light);
-      border: 2px dashed var(--copper);
-      border-radius: 14px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      transform-origin: top center;
-    }
-    .admin-panel.open { display: flex; flex-direction: column; gap: 14px; animation: panelReveal 0.3s ease both; }
-    .admin-panel h3 { font-size: 15px; color: var(--copper); margin-bottom: 8px; }
-    .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .form-row input { flex: 1 1 165px; }
-
+    /* Сетка карточек */
     .grid {
-      flex: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(380px, 28vw, 640px), 1fr));
-      align-content: start;
-      gap: clamp(16px, 1.3vw, 24px);
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--parchment-light);
       border: 2px solid var(--border);
-      border-top: 6px solid var(--teal);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-top: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
       box-shadow: var(--shadow);
-      animation: slideInUp 0.35s ease both;
     }
 
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h2 { font-size: 22px; color: var(--wood); }
-    .card-desc { font-family: system-ui, sans-serif; font-size: 14px; color: var(--wood); line-height: 1.4; }
-
-    .card-meta-line {
+    .card-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      color: var(--wood-muted);
     }
 
-    .players-pill {
-      background: rgba(31, 67, 71, 0.1);
-      color: var(--teal);
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-family: system-ui, sans-serif;
-      align-self: flex-start;
+    .card h2 {
+      font-size: 19px;
+      color: var(--wood);
     }
 
-    .steam-banner {
-      width: 100%;
-      aspect-ratio: 460 / 215;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--teal-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .steam-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .price-box {
-      background: var(--parchment-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-    }
-    .price-sale { color: var(--sale); font-weight: 700; }
-
-    .tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .card-tag {
       font-family: system-ui, sans-serif;
       font-size: 12px;
       font-weight: 600;
       color: var(--copper);
-      background: rgba(184, 93, 52, 0.13);
-      padding: 3px 9px;
-      border-radius: 999px;
+      background: rgba(184, 93, 52, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      align-self: flex-start;
     }
 
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+    .card-meta {
       font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--wood-muted);
     }
-    .ext-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--teal);
-      text-decoration: none;
-      background: rgba(31, 67, 71, 0.08);
-      border: 1px solid rgba(31, 67, 71, 0.25);
-      padding: 5px 9px;
-      border-radius: 8px;
-      transition: background 0.15s ease;
-    }
-    .ext-link:hover { background: rgba(31, 67, 71, 0.18); }
 
-    /* Вкладки внутри карточки: Голоса / Чат */
-    .card-tabs {
-      display: flex;
-      gap: 6px;
+    .card-link {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--teal);
+      align-self: flex-start;
+    }
+    .card-link:hover { color: var(--copper); border-bottom-color: var(--copper); }
+
+    .reactions {
+      margin-top: auto;
       border-top: 1px solid var(--border);
       padding-top: 10px;
-      font-family: system-ui, sans-serif;
-    }
-    .subtab-btn {
-      flex: 1;
-      padding: 7px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--parchment);
-      color: var(--wood);
-      cursor: pointer;
-    }
-    .subtab-btn.active { background: var(--teal); color: var(--parchment-light); border-color: var(--teal); }
-
-    .votes-head {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 6px;
       font-family: system-ui, sans-serif;
       font-size: 13px;
-      margin-bottom: 8px;
     }
-    .votes-counter { font-weight: 700; color: var(--teal); }
 
-    .vote-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .vote-btn {
-      padding: 7px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--parchment);
-      color: var(--wood);
-      cursor: pointer;
-    }
-    .vote-btn.active { background: var(--gold); color: var(--wood); border-color: var(--wood); }
-
-    .votes-list { display: flex; flex-direction: column; gap: 5px; font-family: system-ui, sans-serif; font-size: 12px; }
-    .vote-row {
+    .react-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      gap: 8px;
       background: var(--parchment-dark);
-      padding: 6px 9px;
-      border-radius: 7px;
+      padding: 5px 8px;
+      border-radius: 6px;
     }
-    .vote-user { display: flex; align-items: center; gap: 6px; }
 
-    .chat-box {
-      max-height: 220px;
-      overflow-y: auto;
+    .react-controls {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(223, 208, 176, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      margin-bottom: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
     }
-    .chat-msg {
-      background: var(--parchment-light);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .chat-msg-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--wood-muted); font-size: 11px; }
-    .chat-msg img { max-width: 100%; max-height: 150px; border-radius: 6px; object-fit: contain; align-self: flex-start; }
-    .chat-form { display: flex; flex-direction: column; gap: 6px; font-family: system-ui, sans-serif; }
-    .chat-form-row { display: flex; gap: 6px; }
-    .chat-form-row input { flex: 1; padding: 7px 9px; font-size: 12px; }
-
-    .avatar {
-      width: clamp(56px, 4.2vw, 84px);
-      height: clamp(56px, 4.2vw, 84px);
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: var(--parchment-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--wood);
-      flex-shrink: 0;
-    }
-    .avatar.sm { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
-
-    /* Правый вертикальный профиль */
-    .profile-rail {
-      height: 100%;
-      background: var(--parchment-light);
-      border: 2px solid var(--border);
-      border-top: 5px solid var(--copper);
-      border-radius: 14px;
-      padding: clamp(18px, 1.4vw, 26px);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      font-family: system-ui, sans-serif;
-      animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .profile-rail-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wood-muted); font-weight: 700; }
-    .profile-name { font-size: 20px; font-weight: 700; }
-    .profile-role { font-size: 13px; color: var(--wood-muted); }
-    .points-box { width: 100%; background: var(--teal-dark); color: var(--gold); border: 1px solid var(--gold); border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 17px; }
-    .profile-actions { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .profile-actions input { width: 100%; }
+    .react-controls input { flex: 1; min-width: 100px; padding: 6px 8px; }
+    .react-controls select { padding: 6px 8px; }
 
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 60px 24px;
-      background: rgba(248, 240, 223, 0.75);
+      padding: 40px 20px;
+      background: rgba(248, 240, 223, 0.6);
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       color: var(--wood-muted);
       font-family: system-ui, sans-serif;
-    }
-
-    @media (max-width: 1080px) {
-      .app-shell { grid-template-columns: 200px minmax(0, 1fr); min-height: auto; }
-      .left-rail, .profile-rail { height: auto; }
-      .profile-rail { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
-      .profile-actions { width: auto; flex-direction: row; flex-wrap: wrap; }
-      .profile-actions input { width: 170px; }
-      .points-box { width: auto; }
-    }
-
-    @media (max-width: 760px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .tabs { flex-direction: row; flex-wrap: wrap; }
-      .tab-btn { flex: 1 1 120px; text-align: center; }
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="left-rail">
-      <div class="brand">
-        <span>🧭 Хаб Компании</span>
-        <span id="syncStatus" class="sync-dot">● Подключение...</span>
-      </div>
-      <div class="rail-label">Разделы</div>
-      <nav class="tabs" id="tabs">
-        <button class="tab-btn active" data-tab="game">Игры</button>
-        <button class="tab-btn" data-tab="movie">Фильмы</button>
-        <button class="tab-btn" data-tab="series">Сериалы</button>
-        <button class="tab-btn" data-tab="youtube">YouTube</button>
-      </nav>
-      <div class="rail-future">
-        <div class="rail-label">Скоро в меню</div>
-        <div class="future-item">⚖️ Бартер временем</div>
-        <div class="future-item">🎡 Рулетка вечера</div>
-      </div>
-    </aside>
-
-    <main class="main-col">
-      <section id="adminPanel" class="admin-panel">
-        <div>
-          <h3 id="adminHeading">Добавить запись в раздел «Игры»</h3>
-          <div class="form-row">
-            <input type="text" id="newTitle" placeholder="Название игры*" />
-            <input type="text" id="newDesc" placeholder="Короткое описание (1 предложение)" />
-            <input type="text" id="newPlayers" placeholder="Игроки (напр. 1–4)" />
-            <input type="text" id="newSteamId" placeholder="Steam AppID (напр. 892970)" />
-            <input type="url" id="newImage" placeholder="Своя картинка (если нет AppID)" />
-          </div>
-          <div class="form-row" style="margin-top:8px;">
-            <input type="text" id="newPriceGbp" placeholder="Цена £ (напр. 15.49)" />
-            <input type="text" id="newPriceRub" placeholder="Цена ₽ (напр. 799)" />
-            <input type="text" id="newPriceKzt" placeholder="Цена ₸ (напр. 4500)" />
-            <input type="number" id="newMaxSale" placeholder="Макс. скидка SteamDB %" min="0" max="99" />
-            <input type="text" id="newGenres" placeholder="Жанры / теги через запятую" />
-            <button class="btn teal" id="addItemBtn">Добавить</button>
-            <button class="btn secondary" id="seedBtn">Примеры игр</button>
-          </div>
+  <div class="container">
+    <header>
+      <div class="nav-left">
+        <div class="brand">
+          🧭 Хаб Компании
+          <span id="syncStatus" class="sync-dot">● Подключение...</span>
         </div>
-
-        <div>
-          <h3>Баллы участников</h3>
-          <div class="form-row">
-            <select id="pointsUserSelect"></select>
-            <input type="number" id="pointsDelta" placeholder="± баллы" style="max-width:140px;" />
-            <input type="text" id="pointsReason" placeholder="Причина" />
-            <button class="btn gold" id="applyPointsBtn">Применить</button>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-head">
-        <div class="section-head-left">
-          <h1 id="sectionTitle">Игры</h1>
-          <span id="sectionCount" class="section-count">0 записей</span>
-        </div>
-        <div class="sort-bar">
-          <span>Сортировка:</span>
-          <select id="sortSelect">
-            <option value="date_desc">По дате (новые)</option>
-            <option value="date_asc">По дате (старые)</option>
-            <option value="votes_desc">По голосам (больше)</option>
-            <option value="user_asc">По пользователю (А–Я)</option>
-          </select>
-        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="game">Игры</button>
+          <button class="tab-btn" data-tab="movie">Фильмы</button>
+          <button class="tab-btn" data-tab="series">Сериалы</button>
+          <button class="tab-btn" data-tab="youtube">YouTube</button>
+        </nav>
       </div>
 
-      <div id="grid" class="grid">
-        <div class="empty">Загрузка данных из облака...</div>
-      </div>
-    </main>
-
-    <aside class="profile-rail">
-      <div class="profile-rail-title">Профиль</div>
-      <div id="profileAvatarWrap"></div>
-      <div>
-        <div id="userStatus" class="profile-name">Гость</div>
-        <div id="userRoleText" class="profile-role">Войдите по ключу</div>
-      </div>
-      <div id="pointsBox" class="points-box" style="display:none;">0 ★</div>
-      <div class="profile-actions">
-        <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
-        <button class="btn gold sm" id="avatarBtn" style="display:none;">Загрузить фото</button>
-        <input type="text" id="secretInput" placeholder="Ключевое слово..." />
+      <div class="auth-area">
+        <span id="userStatus" class="user-badge">Гость</span>
+        <input type="text" id="secretInput" placeholder="Ключевое слово..." style="width:140px;padding:6px 9px;" />
         <button class="btn" id="loginBtn">Войти</button>
         <button class="btn secondary" id="logoutBtn" style="display:none;">Выйти</button>
       </div>
-    </aside>
+    </header>
+
+    <section id="adminPanel" class="admin-panel">
+      <h3 id="adminHeading">Добавить запись в раздел «Игры»</h3>
+      <div class="form-row">
+        <input type="text" id="newTitle" placeholder="Название" />
+        <input type="text" id="newGenre" placeholder="Жанр / тема" />
+        <input type="text" id="newPrices" placeholder="Цены / длина / примечание" />
+        <input type="url" id="newLink" placeholder="Ссылка (Steam / Кинопоиск / YouTube)" />
+        <button class="btn teal" id="addItemBtn">Добавить</button>
+        <button class="btn secondary" id="seedBtn">Примеры игр</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h1 id="sectionTitle">Игры</h1>
+      <span id="sectionCount" class="section-count">0 записей</span>
+    </div>
+
+    <main id="grid" class="grid">
+      <div class="empty">Загрузка данных из облака...</div>
+    </main>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy, addDoc, updateDoc, increment
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -568,9 +359,10 @@
       appId: "1:593368676264:web:c36afe1e39dc312adb8f9d"
     };
 
-    const STARTING_POINTS = 100;
-    const TOTAL_USERS = 4;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
+    // Роли и ключевые слова
     const USERS = {
       'admin': { name: 'Админ', role: 'admin' },
       'alex':  { name: 'Алекс', role: 'friend' },
@@ -578,80 +370,21 @@
       'kate':  { name: 'Катя',  role: 'friend' }
     };
 
-    const TAB_LABELS = { game: 'Игры', movie: 'Фильмы', series: 'Сериалы', youtube: 'YouTube' };
-    const VOTE_OPTIONS = ['Хочу', 'Могу', 'Не хочу'];
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const TAB_LABELS = {
+      game: 'Игры',
+      movie: 'Фильмы',
+      series: 'Сериалы',
+      youtube: 'YouTube'
+    };
 
     let currentTab = 'game';
-    let currentSort = 'date_desc';
     let currentUser = JSON.parse(localStorage.getItem('coop_user')) || null;
     let allItems = [];
     let reactions = {};
-    let profiles = {};
-    let chats = {};
-    const cardSubTabs = {};
-    const pendingChatImages = {};
 
     const syncStatus = document.getElementById('syncStatus');
 
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatDate(ts) {
-      if (!ts) return '—';
-      return new Date(ts).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    }
-
-    function avatarHtml(key, name, sizeClass = '') {
-      const p = profiles[key];
-      const initials = escapeHtml((name || key || '?').slice(0, 1).toUpperCase());
-      if (p && p.avatarUrl) return `<img class="avatar ${sizeClass}" src="${p.avatarUrl}" alt="${escapeHtml(name)}" />`;
-      return `<span class="avatar ${sizeClass}">${initials}</span>`;
-    }
-
-    function compressImage(file, maxSize = 128, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function steamCoverUrl(item) {
-      const appId = (item.steamAppId || '').replace(/\D/g, '');
-      if (appId) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg`;
-      return item.image || '';
-    }
-
-    function formatSalePrice(rawRub, salePct) {
-      const num = parseFloat(String(rawRub || '').replace(/[^\d.,]/g, '').replace(',', '.'));
-      const pct = Number(salePct);
-      if (!Number.isFinite(num) || num <= 0 || !Number.isFinite(pct) || pct <= 0 || pct >= 100) return '';
-      const discounted = Math.round(num * (1 - pct / 100));
-      return ` (−${pct}% · ~${discounted} ₽)`;
-    }
-
+    // Переключение вкладок
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -661,11 +394,7 @@
       });
     });
 
-    document.getElementById('sortSelect').addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      render();
-    });
-
+    // Подписка на items
     onSnapshot(query(collection(db, "items"), orderBy("createdAt", "desc")), (snap) => {
       allItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       syncStatus.textContent = "● Онлайн";
@@ -677,49 +406,29 @@
       console.error(err);
     });
 
+    // Подписка на reactions
     onSnapshot(collection(db, "reactions"), (snap) => {
       const map = {};
       snap.docs.forEach(d => {
         const data = d.data();
         if (!map[data.itemId]) map[data.itemId] = {};
-        map[data.itemId][data.userKey || data.userName] = {
-          userName: data.userName,
-          status: data.status,
-          comment: data.comment
-        };
+        map[data.itemId][data.userName] = { status: data.status, comment: data.comment };
       });
       reactions = map;
       render();
     });
 
-    onSnapshot(collection(db, "users"), (snap) => {
-      const map = {};
-      snap.docs.forEach(d => { map[d.id] = d.data(); });
-      profiles = map;
-      render();
-    });
-
-    onSnapshot(query(collection(db, "item_chats"), orderBy("createdAt", "asc")), (snap) => {
-      const map = {};
-      snap.docs.forEach(d => {
-        const data = d.data();
-        if (!map[data.itemId]) map[data.itemId] = [];
-        map[data.itemId].push({ id: d.id, ...data });
-      });
-      chats = map;
-      render();
-    });
-
-    document.getElementById('loginBtn').addEventListener('click', async () => {
+    // Вход / выход
+    document.getElementById('loginBtn').addEventListener('click', () => {
       const code = document.getElementById('secretInput').value.trim().toLowerCase();
-      if (!USERS[code]) return alert('Неверное ключевое слово. Тестовые: admin, alex, max, kate');
-      currentUser = { key: code, ...USERS[code] };
-      localStorage.setItem('coop_user', JSON.stringify(currentUser));
-      document.getElementById('secretInput').value = '';
-      if (!profiles[code]) {
-        await setDoc(doc(db, "users", code), { name: USERS[code].name, role: USERS[code].role, points: STARTING_POINTS, avatarUrl: '' }, { merge: true });
+      if (USERS[code]) {
+        currentUser = { key: code, ...USERS[code] };
+        localStorage.setItem('coop_user', JSON.stringify(currentUser));
+        document.getElementById('secretInput').value = '';
+        render();
+      } else {
+        alert('Неверное ключевое слово. Доступные тестовые: admin, alex, max, kate');
       }
-      render();
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -728,155 +437,74 @@
       render();
     });
 
-    document.getElementById('avatarBtn').addEventListener('click', () => document.getElementById('avatarInput').click());
-    document.getElementById('avatarInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !currentUser) return;
-      const avatarUrl = await compressImage(file, 128, 0.78);
-      await setDoc(doc(db, "users", currentUser.key), { avatarUrl }, { merge: true });
-      e.target.value = '';
-    });
-
-    document.getElementById('applyPointsBtn').addEventListener('click', async () => {
-      if (!currentUser || currentUser.role !== 'admin') return;
-      const targetKey = document.getElementById('pointsUserSelect').value;
-      const delta = Number(document.getElementById('pointsDelta').value);
-      const reason = document.getElementById('pointsReason').value.trim() || 'Корректировка админом';
-      if (!targetKey || !Number.isFinite(delta) || delta === 0) return;
-      const currentPts = profiles[targetKey]?.points ?? STARTING_POINTS;
-      if (currentPts + delta < 0) return alert('Баланс не может быть меньше 0');
-      await updateDoc(doc(db, "users", targetKey), { points: increment(delta) });
-      await addDoc(collection(db, "point_logs"), { userKey: targetKey, delta, reason, by: currentUser.key, createdAt: Date.now() });
-      document.getElementById('pointsDelta').value = '';
-      document.getElementById('pointsReason').value = '';
-    });
-
+    // Добавление записи в текущую вкладку
     document.getElementById('addItemBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
       const title = document.getElementById('newTitle').value.trim();
+      const genre = document.getElementById('newGenre').value.trim() || TAB_LABELS[currentTab];
+      const prices = document.getElementById('newPrices').value.trim() || '';
+      const link = document.getElementById('newLink').value.trim() || '';
       if (!title) return;
       const id = 'item_' + Date.now();
       await setDoc(doc(db, "items", id), {
-        title,
-        description: document.getElementById('newDesc').value.trim(),
-        players: document.getElementById('newPlayers').value.trim() || '1–4 игрока',
-        steamAppId: document.getElementById('newSteamId').value.trim(),
-        image: document.getElementById('newImage').value.trim(),
-        priceGbp: document.getElementById('newPriceGbp').value.trim(),
-        priceRub: document.getElementById('newPriceRub').value.trim(),
-        priceKzt: document.getElementById('newPriceKzt').value.trim(),
-        maxDiscount: document.getElementById('newMaxSale').value.trim(),
-        genres: document.getElementById('newGenres').value.trim(),
-        addedBy: currentUser.name,
-        addedByKey: currentUser.key,
-        type: currentTab,
-        createdAt: Date.now()
+        title, genre, prices, link, type: currentTab, createdAt: Date.now()
       });
-      ['newTitle','newDesc','newPlayers','newSteamId','newImage','newPriceGbp','newPriceRub','newPriceKzt','newMaxSale','newGenres']
-        .forEach(idEl => { document.getElementById(idEl).value = ''; });
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newGenre').value = '';
+      document.getElementById('newPrices').value = '';
+      document.getElementById('newLink').value = '';
     });
 
+    // Стартовые примеры игр
     document.getElementById('seedBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
-      const samples = [
-        { id: 'valheim', title: 'Valheim', description: 'Исследование сурового мира викингов, стройка баз и боссы в коопе.', players: '1–10 игроков', steamAppId: '892970', priceGbp: '£15.49', priceRub: '435 ₽', priceKzt: '2600 ₸', maxDiscount: '50', genres: 'Выживач, Стройка, Кооп' },
-        { id: 'drg', title: 'Deep Rock Galactic', description: 'Кооперативный шутер про дворфов-шахтёров в процедурных пещерах.', players: '1–4 игрока', steamAppId: '548430', priceGbp: '£24.99', priceRub: '799 ₽', priceKzt: '4500 ₸', maxDiscount: '67', genres: 'Шутер, Дворфы, Кооп' }
+      const defaults = [
+        { id: 'valheim', title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (до -50%)', link: 'https://store.steampowered.com/app/892970/Valheim/' },
+        { id: 'drg', title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (до -67%)', link: 'https://store.steampowered.com/app/548430/Deep_Rock_Galactic/' },
+        { id: 'ittakestwo', title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (до -75%)', link: 'https://store.steampowered.com/app/1426210/It_Takes_Two/' }
       ];
-      for (const g of samples) {
-        await setDoc(doc(db, "items", g.id), { ...g, addedBy: currentUser.name, addedByKey: currentUser.key, type: 'game', createdAt: Date.now() }, { merge: true });
+      for (const g of defaults) {
+        await setDoc(doc(db, "items", g.id), { ...g, type: 'game', createdAt: Date.now() });
       }
     });
 
     window.deleteItem = async (id) => {
       if (!currentUser || currentUser.role !== 'admin') return;
-      if (confirm('Удалить запись?')) await deleteDoc(doc(db, "items", id));
+      if (confirm('Удалить эту запись?')) {
+        await deleteDoc(doc(db, "items", id));
+      }
     };
 
-    window.setCardSubTab = (itemId, tab) => {
-      cardSubTabs[itemId] = tab;
-      render();
-    };
-
-    window.setVote = async (itemId, status) => {
+    window.setReaction = async (itemId) => {
       if (!currentUser) return;
-      await setDoc(doc(db, "reactions", `${itemId}_${currentUser.key}`), {
+      const status = document.getElementById(`sel-${itemId}`).value;
+      const comment = document.getElementById(`com-${itemId}`).value.trim();
+      const reactId = `${itemId}_${currentUser.key}`;
+      await setDoc(doc(db, "reactions", reactId), {
         itemId,
         userName: currentUser.name,
         userKey: currentUser.key,
         status,
+        comment,
         updatedAt: Date.now()
-      }, { merge: true });
-    };
-
-    window.onChatFileChange = async (itemId, inputEl) => {
-      const file = inputEl.files?.[0];
-      if (!file) return;
-      pendingChatImages[itemId] = await compressImage(file, 480, 0.75);
-      render();
-    };
-
-    window.sendChatMessage = async (itemId) => {
-      if (!currentUser) return;
-      const textInput = document.getElementById(`chat-text-${itemId}`);
-      const urlInput = document.getElementById(`chat-url-${itemId}`);
-      const text = textInput.value.trim();
-      const imageUrl = pendingChatImages[itemId] || urlInput.value.trim();
-      if (!text && !imageUrl) return;
-      await addDoc(collection(db, "item_chats"), {
-        itemId,
-        userKey: currentUser.key,
-        userName: currentUser.name,
-        text,
-        imageUrl,
-        createdAt: Date.now()
       });
-      delete pendingChatImages[itemId];
-      textInput.value = '';
-      urlInput.value = '';
     };
-
-    function getSortedItems() {
-      const list = allItems.filter(item => (item.type || 'game') === currentTab);
-      if (currentSort === 'date_asc') return list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      if (currentSort === 'votes_desc') return list.sort((a, b) => Object.keys(reactions[b.id] || {}).length - Object.keys(reactions[a.id] || {}).length);
-      if (currentSort === 'user_asc') return list.sort((a, b) => (a.addedBy || '').localeCompare(b.addedBy || '', 'ru'));
-      return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    }
 
     function render() {
-      const avatarWrap = document.getElementById('profileAvatarWrap');
-      const userStatus = document.getElementById('userStatus');
-      const userRoleText = document.getElementById('userRoleText');
-      const pointsBox = document.getElementById('pointsBox');
-      const avatarBtn = document.getElementById('avatarBtn');
+      const statusEl = document.getElementById('userStatus');
       const loginBtn = document.getElementById('loginBtn');
       const logoutBtn = document.getElementById('logoutBtn');
       const secretInput = document.getElementById('secretInput');
       const adminPanel = document.getElementById('adminPanel');
 
       if (currentUser) {
-        const prof = profiles[currentUser.key] || {};
-        avatarWrap.innerHTML = avatarHtml(currentUser.key, currentUser.name);
-        userStatus.textContent = currentUser.name;
-        userRoleText.textContent = currentUser.role === 'admin' ? 'Администратор' : 'Участник';
-        pointsBox.style.display = 'block';
-        pointsBox.textContent = `${prof.points ?? STARTING_POINTS} ★`;
-        avatarBtn.style.display = 'block';
+        statusEl.textContent = `${currentUser.name} (${currentUser.role})`;
         loginBtn.style.display = 'none';
         secretInput.style.display = 'none';
-        logoutBtn.style.display = 'block';
+        logoutBtn.style.display = 'inline-block';
         adminPanel.classList.toggle('open', currentUser.role === 'admin');
-
-        const sel = document.getElementById('pointsUserSelect');
-        const prev = sel.value;
-        sel.innerHTML = Object.entries(USERS).map(([k, u]) => `<option value="${k}">${u.name} (${profiles[k]?.points ?? STARTING_POINTS} ★)</option>`).join('');
-        if (prev && USERS[prev]) sel.value = prev;
       } else {
-        avatarWrap.innerHTML = avatarHtml('guest', 'Г');
-        userStatus.textContent = 'Гость';
-        userRoleText.textContent = 'Войдите по ключу';
-        pointsBox.style.display = 'none';
-        avatarBtn.style.display = 'none';
+        statusEl.textContent = 'Гость';
         loginBtn.style.display = 'inline-block';
         secretInput.style.display = 'inline-block';
         logoutBtn.style.display = 'none';
@@ -884,112 +512,61 @@
       }
 
       document.getElementById('sectionTitle').textContent = TAB_LABELS[currentTab];
-      document.getElementById('adminHeading').textContent = `Добавить запись в раздел «${TAB_LABELS[currentTab]}»`;
+      document.getElementById('adminHeading').textContent = `Добавить в раздел «${TAB_LABELS[currentTab]}»`;
 
-      const items = getSortedItems();
-      document.getElementById('sectionCount').textContent = `${items.length} зап.`;
+      const filtered = allItems.filter(item => (item.type || 'game') === currentTab);
+      document.getElementById('sectionCount').textContent = `${filtered.length} зап.`;
 
       const grid = document.getElementById('grid');
-      if (!items.length) {
-        grid.innerHTML = `<div class="empty">В разделе «${TAB_LABELS[currentTab]}» пока пусто.</div>`;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">В разделе «${TAB_LABELS[currentTab]}» пока пусто. ${currentUser?.role === 'admin' ? 'Добавь первую запись выше!' : ''}</div>`;
         return;
       }
 
-      grid.innerHTML = items.map(item => {
-        const subTab = cardSubTabs[item.id] || 'votes';
-        const cover = steamCoverUrl(item);
-        const appId = (item.steamAppId || '').replace(/\D/g, '');
-        const q = encodeURIComponent(item.title || '');
-        const saleText = formatSalePrice(item.priceRub, item.maxDiscount);
-        const tags = (item.genres || '').split(',').map(s => s.trim()).filter(Boolean);
-        const itemVotes = reactions[item.id] || {};
-        const myVote = currentUser ? itemVotes[currentUser.key]?.status : '';
-        const votesCount = Object.keys(itemVotes).length;
-        const itemChats = chats[item.id] || [];
+      grid.innerHTML = filtered.map(item => {
+        const itemReacts = reactions[item.id] || {};
+        const reactsHtml = Object.entries(itemReacts).map(([name, r]) =>
+          `<div class="react-row"><span><b>${name}:</b> ${r.status}</span><span>${r.comment || ''}</span></div>`
+        ).join('') || '<span style="color:#6b5644;font-size:12px;">Пока никто не проголосовал</span>';
 
-        const votesHtml = `
-          <div class="votes-head">
-            <span>Голоса участников</span>
-            <span class="votes-counter">${votesCount}/${TOTAL_USERS}</span>
+        const controlsHtml = currentUser ? `
+          <div class="react-controls">
+            <select id="sel-${item.id}">
+              <option value="🔥 Очень хочу">🔥 Очень хочу</option>
+              <option value="👍 Не против">👍 Не против</option>
+              <option value="🤔 Есть нюанс">🤔 Есть нюанс</option>
+              <option value="❌ Не хочу">❌ Не хочу</option>
+            </select>
+            <input type="text" id="com-${item.id}" placeholder="Почему?" />
+            <button class="btn teal" onclick="setReaction('${item.id}')">Ок</button>
           </div>
-          ${currentUser ? `
-            <div class="vote-buttons">
-              ${VOTE_OPTIONS.map(v => `<button class="vote-btn ${myVote === v ? 'active' : ''}" onclick="setVote('${item.id}','${v}')">${v}</button>`).join('')}
-            </div>
-          ` : ''}
-          <div class="votes-list">
-            ${Object.entries(itemVotes).map(([k, r]) => `
-              <div class="vote-row">
-                <span class="vote-user">${avatarHtml(k, r.userName, 'sm')}<b>${escapeHtml(profiles[k]?.name || r.userName)}</b></span>
-                <span>${escapeHtml(r.status)}</span>
-              </div>
-            `).join('') || '<div class="vote-row">Пока никто не проголосовал</div>'}
-          </div>
-        `;
+        ` : '';
 
-        const chatHtml = `
-          <div class="chat-box">
-            ${itemChats.map(m => `
-              <div class="chat-msg">
-                <div class="chat-msg-head">
-                  <span class="vote-user">${avatarHtml(m.userKey, m.userName, 'sm')}<b>${escapeHtml(profiles[m.userKey]?.name || m.userName)}</b></span>
-                  <span>${formatDate(m.createdAt)}</span>
-                </div>
-                ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
-                ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" alt="вложение" />` : ''}
-              </div>
-            `).join('') || '<div style="color:#6b5644;">Сообщений пока нет — напишите первым.</div>'}
-          </div>
-          ${currentUser ? `
-            <div class="chat-form">
-              <div class="chat-form-row">
-                <input type="text" id="chat-text-${item.id}" placeholder="Написать в чат..." />
-                <button class="btn teal sm" onclick="sendChatMessage('${item.id}')">Отправить</button>
-              </div>
-              <div class="chat-form-row">
-                <input type="url" id="chat-url-${item.id}" placeholder="Ссылка на картинку / GIF" />
-                <label class="btn secondary sm" style="cursor:pointer;">
-                  Файл<input type="file" accept="image/*" style="display:none;" onchange="onChatFileChange('${item.id}', this)" />
-                </label>
-              </div>
-              ${pendingChatImages[item.id] ? `<div style="font-size:11px;color:#1f7a46;">Фото прикреплено к отправке</div>` : ''}
-            </div>
-          ` : ''}
-        `;
+        const deleteBtn = (currentUser && currentUser.role === 'admin')
+          ? `<button class="btn danger" onclick="deleteItem('${item.id}')">Удалить</button>`
+          : '';
+
+        const linkHtml = item.link
+          ? `<a class="card-link" href="${item.link}" target="_blank" rel="noopener noreferrer">Открыть ссылку ↗</a>`
+          : '';
+
+        const metaHtml = item.prices
+          ? `<div class="card-meta">${item.prices}</div>`
+          : '';
 
         return `
           <article class="card">
             <div class="card-head">
-              <h2>${escapeHtml(item.title)}</h2>
-              ${currentUser?.role === 'admin' ? `<button class="btn danger" onclick="deleteItem('${item.id}')">Удалить</button>` : ''}
+              <h2>${item.title}</h2>
+              ${deleteBtn}
             </div>
-            ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ''}
-            <div class="card-meta-line">
-              <span class="players-pill">👥 ${escapeHtml(item.players || '1–4 игрока')}</span>
-              <span>Добавил: <b>${escapeHtml(item.addedBy || '—')}</b> · ${formatDate(item.createdAt)}</span>
+            <span class="card-tag">${item.genre}</span>
+            ${metaHtml}
+            ${linkHtml}
+            <div class="reactions">
+              ${reactsHtml}
+              ${controlsHtml}
             </div>
-            <div class="steam-banner">
-              ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" />` : '<span style="color:#f8f0df;font-family:sans-serif;font-size:13px;">Нет обложки Steam</span>'}
-            </div>
-            <div class="price-box">
-              <span>
-                <b>£</b> ${escapeHtml(item.priceGbp || '—')} · <b>₽</b> ${escapeHtml(item.priceRub || '—')} · <b>₸</b> ${escapeHtml(item.priceKzt || '—')}
-              </span>
-              ${saleText ? `<span class="price-sale">SteamDB макс.${escapeHtml(saleText)}</span>` : '<span style="color:#6b5644;">Скидка не указана</span>'}
-            </div>
-            ${tags.length ? `<div class="tags-row">${tags.map(t => `<span class="card-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-            <div class="links-row">
-              <a class="ext-link" href="https://plati.market/search/${q}" target="_blank" rel="noopener noreferrer">Plati.ru ↗</a>
-              <a class="ext-link" href="https://ggsel.net/catalog/product?search=${q}" target="_blank" rel="noopener noreferrer">GGSel ↗</a>
-              <a class="ext-link" href="https://www.youtube.com/results?search_query=${q}+trailer" target="_blank" rel="noopener noreferrer">YT Трейлер ↗</a>
-              <a class="ext-link" href="https://www.youtube.com/results?search_query=${q}+gameplay" target="_blank" rel="noopener noreferrer">YT Геймплей ↗</a>
-              ${appId ? `<a class="ext-link" href="https://steamdb.info/app/${appId}/" target="_blank" rel="noopener noreferrer">SteamDB ↗</a>` : ''}
-            </div>
-            <div class="card-tabs">
-              <button class="subtab-btn ${subTab === 'votes' ? 'active' : ''}" onclick="setCardSubTab('${item.id}','votes')">Голоса (${votesCount}/${TOTAL_USERS})</button>
-              <button class="subtab-btn ${subTab === 'chat' ? 'active' : ''}" onclick="setCardSubTab('${item.id}','chat')">Чат (${itemChats.length})</button>
-            </div>
-            <div>${subTab === 'chat' ? chatHtml : votesHtml}</div>
           </article>
         `;
       }).join('');
