@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Ост-Индский Хаб — Вишлист для своих</title>
-  <style>
+ <style>
     :root {
       --parchment: #f0e2c8;
       --parchment-light: #f8f0df;
@@ -55,33 +55,34 @@
     }
 
     .app-shell {
-      max-width: 1480px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: none;
+      min-height: calc(100vh - 32px);
+      margin: 0;
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr) 260px;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: clamp(220px, 14vw, 340px) minmax(0, 1fr) clamp(260px, 17vw, 400px);
+      gap: clamp(14px, 1.4vw, 28px);
+      align-items: stretch;
       animation: slideInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Левое вертикальное меню */
+    /* Левое вертикальное меню по краю до низа экрана */
     .left-rail {
-      position: sticky;
-      top: 16px;
+      height: 100%;
       background: var(--teal);
       color: var(--parchment-light);
       border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 14px;
+      padding: clamp(14px, 1.2vw, 22px);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       animation: slideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .brand {
-      font-size: 18px;
+      font-size: clamp(18px, 1.25vw, 24px);
       font-weight: bold;
       color: var(--gold);
       padding-bottom: 10px;
@@ -93,7 +94,7 @@
 
     .sync-dot {
       font-family: system-ui, sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       color: #86efac;
       font-weight: 600;
     }
@@ -110,7 +111,7 @@
     .tabs {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .tab-btn {
@@ -121,9 +122,9 @@
       background: rgba(248, 240, 223, 0.08);
       color: var(--parchment-light);
       border: 1px solid rgba(201, 151, 56, 0.35);
-      padding: 10px 13px;
+      padding: clamp(10px, 0.8vw, 14px) 14px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: clamp(14px, 0.95vw, 17px);
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, border-color 0.2s;
@@ -157,27 +158,28 @@
     }
 
     .rail-future {
-      margin-top: 8px;
-      padding-top: 10px;
+      margin-top: auto;
+      padding-top: 12px;
       border-top: 1px solid rgba(201, 151, 56, 0.3);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-family: system-ui, sans-serif;
-      font-size: 12px;
+      font-size: clamp(12px, 0.85vw, 14px);
       color: rgba(248, 240, 223, 0.72);
     }
 
     .future-item {
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.18);
       border: 1px dashed rgba(201, 151, 56, 0.3);
     }
 
-    /* Центральная область с крупными карточками */
+    /* Центральная область */
     .main-col {
       min-width: 0;
+      height: 100%;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -187,20 +189,20 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      background: rgba(248, 240, 223, 0.72);
+      background: rgba(248, 240, 223, 0.78);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--teal);
+      border-left: 6px solid var(--teal);
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 14px 22px;
       box-shadow: var(--shadow);
     }
 
-    .section-head h1 { font-size: 26px; color: var(--teal); }
-    .section-count { font-family: system-ui, sans-serif; font-size: 13px; color: var(--wood-muted); }
+    .section-head h1 { font-size: clamp(24px, 1.8vw, 34px); color: var(--teal); }
+    .section-count { font-family: system-ui, sans-serif; font-size: clamp(13px, 0.9vw, 16px); color: var(--wood-muted); }
 
     input, select, button {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 14px;
+      font-size: clamp(13px, 0.9vw, 16px);
       border-radius: 9px;
     }
 
@@ -208,7 +210,7 @@
       background: var(--parchment-light);
       color: var(--wood);
       border: 1px solid var(--border);
-      padding: 8px 11px;
+      padding: 9px 12px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
@@ -224,7 +226,7 @@
       background: var(--copper);
       color: #fff;
       border: none;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s, box-shadow 0.2s;
@@ -252,14 +254,14 @@
     .btn.teal { background: var(--teal); color: var(--parchment-light); }
     .btn.gold { background: var(--gold); color: var(--wood); }
     .btn.danger { background: var(--danger); font-size: 12px; padding: 5px 10px; }
-    .btn.sm { padding: 6px 10px; font-size: 12px; }
+    .btn.sm { padding: 7px 11px; font-size: 13px; }
 
     .admin-panel {
       display: none;
       background: var(--parchment-light);
       border: 2px dashed var(--copper);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 16px 20px;
       box-shadow: var(--shadow);
       transform-origin: top center;
     }
@@ -271,12 +273,14 @@
     }
     .admin-panel h3 { font-size: 16px; color: var(--copper); margin-bottom: 8px; }
     .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .form-row input { flex: 1 1 170px; }
+    .form-row input { flex: 1 1 180px; }
 
     .grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(360px, 26vw, 620px), 1fr));
+      align-content: start;
+      gap: clamp(16px, 1.3vw, 26px);
     }
 
     .card {
@@ -284,11 +288,11 @@
       border: 2px solid var(--border);
       border-top: 6px solid var(--teal);
       border-radius: 14px;
-      padding: 20px;
+      padding: clamp(18px, 1.4vw, 28px);
       display: flex;
       flex-direction: column;
       gap: 12px;
-      min-height: 250px;
+      min-height: clamp(260px, 24vh, 380px);
       box-shadow: var(--shadow);
       animation: slideInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s, box-shadow 0.24s;
@@ -301,23 +305,23 @@
     }
 
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h2 { font-size: 22px; color: var(--wood); line-height: 1.25; }
+    .card h2 { font-size: clamp(20px, 1.45vw, 28px); color: var(--wood); line-height: 1.25; }
 
     .card-tag {
       font-family: system-ui, sans-serif;
-      font-size: 12px;
+      font-size: clamp(12px, 0.85vw, 14px);
       font-weight: 700;
       color: var(--copper);
       background: rgba(184, 93, 52, 0.14);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       align-self: flex-start;
     }
 
-    .card-meta { font-family: system-ui, sans-serif; font-size: 14px; color: var(--wood-muted); line-height: 1.45; }
+    .card-meta { font-family: system-ui, sans-serif; font-size: clamp(13px, 0.95vw, 16px); color: var(--wood-muted); line-height: 1.45; }
     .card-link {
       font-family: system-ui, sans-serif;
-      font-size: 14px;
+      font-size: clamp(13px, 0.95vw, 16px);
       color: var(--teal);
       font-weight: 600;
       text-decoration: none;
@@ -335,7 +339,7 @@
       flex-direction: column;
       gap: 7px;
       font-family: system-ui, sans-serif;
-      font-size: 13px;
+      font-size: clamp(13px, 0.9vw, 15px);
     }
 
     .react-row {
@@ -344,7 +348,7 @@
       align-items: center;
       gap: 10px;
       background: var(--parchment-dark);
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 8px;
       animation: slideInUp 0.25s ease both;
     }
@@ -354,8 +358,8 @@
     .react-controls input { flex: 1; min-width: 120px; }
 
     .avatar {
-      width: 56px;
-      height: 56px;
+      width: clamp(56px, 4.2vw, 84px);
+      height: clamp(56px, 4.2vw, 84px);
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
@@ -363,29 +367,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: clamp(20px, 1.5vw, 28px);
       font-weight: 700;
       color: var(--wood);
       flex-shrink: 0;
     }
 
-    .avatar.sm { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
+    .avatar.sm { width: 26px; height: 26px; font-size: 12px; border-width: 1.5px; }
 
-    /* Вертикальный профиль справа вверху */
+    /* Правый вертикальный профиль по краю до низа экрана */
     .profile-rail {
-      position: sticky;
-      top: 16px;
+      height: 100%;
       background: var(--parchment-light);
       border: 2px solid var(--border);
       border-top: 5px solid var(--copper);
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: clamp(18px, 1.4vw, 26px);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 12px;
       font-family: system-ui, sans-serif;
       animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -398,8 +401,8 @@
       font-weight: 700;
     }
 
-    .profile-name { font-size: 17px; font-weight: 700; color: var(--wood); }
-    .profile-role { font-size: 12px; color: var(--wood-muted); }
+    .profile-name { font-size: clamp(17px, 1.25vw, 23px); font-weight: 700; color: var(--wood); }
+    .profile-role { font-size: clamp(12px, 0.9vw, 15px); color: var(--wood-muted); }
 
     .points-box {
       width: 100%;
@@ -407,9 +410,9 @@
       color: var(--gold);
       border: 1px solid var(--gold);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: clamp(15px, 1.1vw, 19px);
     }
 
     .profile-actions {
@@ -425,7 +428,7 @@
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 54px 24px;
+      padding: 64px 24px;
       background: rgba(248, 240, 223, 0.72);
       border: 1px dashed var(--border);
       border-radius: 14px;
@@ -434,10 +437,10 @@
     }
 
     @media (max-width: 1080px) {
-      .app-shell { grid-template-columns: 190px minmax(0, 1fr); }
+      .app-shell { grid-template-columns: 200px minmax(0, 1fr); min-height: auto; }
+      .left-rail, .profile-rail { height: auto; }
       .profile-rail {
         grid-column: 1 / -1;
-        position: static;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -450,7 +453,6 @@
 
     @media (max-width: 760px) {
       .app-shell { grid-template-columns: 1fr; }
-      .left-rail { position: static; }
       .tabs { flex-direction: row; flex-wrap: wrap; }
       .tab-btn { flex: 1 1 120px; text-align: center; }
       .tab-btn::after { display: none; }
