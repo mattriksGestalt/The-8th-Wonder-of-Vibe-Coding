@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кооп-вишлист</title>
+  <title>Кооп-вишлист (Online)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -11,9 +11,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --good: #22c55e;
-      --mid: #eab308;
-      --bad: #ef4444;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px; max-width: 960px; margin: 0 auto; }
@@ -22,9 +20,12 @@
     input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 14px; }
     button { background: var(--accent); color: #0f172a; font-weight: 600; border: none; cursor: pointer; }
     button.secondary { background: #334155; color: var(--text); }
-    .badge { font-size: 12px; padding: 4px 8px; border-radius: 99px; background: #334155; color: var(--accent); }
+    button.danger { background: var(--danger); color: #fff; font-size: 12px; padding: 4px 8px; }
+    .badge { font-size: 12px; padding: 4px 8px; border-radius: 99px; background: #334155; color: var(--accent); display: inline-block; margin-top: 4px; }
+    .status-dot { font-size: 12px; color: #22c55e; margin-left: 8px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
     .card { background: var(--card); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #334155; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card h2 { font-size: 18px; }
     .prices { font-size: 13px; color: var(--muted); }
     .reactions { border-top: 1px solid #334155; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
@@ -32,18 +33,19 @@
     .admin-panel { background: #1e293b; border: 1px dashed var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 20px; display: none; flex-direction: column; gap: 10px; }
     .admin-panel.open { display: flex; }
     .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty { color: var(--muted); text-align: center; padding: 32px; grid-column: 1 / -1; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Кооп-вишлист 🎮</h1>
+      <h1>Кооп-вишлист <span id="syncStatus" class="status-dot">● Подключение...</span></h1>
       <span id="userStatus" class="badge">Режим: Гость (только просмотр)</span>
     </div>
     <div class="auth-box">
       <input type="text" id="secretInput" placeholder="Ключевое слово..." />
-      <button onclick="loginByKeyword()">Войти</button>
-      <button class="secondary" onclick="logout()">Выйти</button>
+      <button id="loginBtn">Войти</button>
+      <button class="secondary" id="logoutBtn">Выйти</button>
     </div>
   </header>
 
@@ -53,14 +55,34 @@
       <input type="text" id="newTitle" placeholder="Название игры" />
       <input type="text" id="newGenre" placeholder="Жанр (напр. Выживач)" />
       <input type="text" id="newPrices" placeholder="Цены (₽ / ₸ / £)" />
-      <button onclick="addGame()">Добавить</button>
+      <button id="addGameBtn">Добавить</button>
+      <button class="secondary" id="seedBtn">Заполнить примерами</button>
     </div>
   </section>
 
-  <main id="grid" class="grid"></main>
+  <main id="grid" class="grid">
+    <div class="empty">Загрузка данных из облака...</div>
+  </main>
 
-  <script>
-    // Временные ключевые слова для теста (потом перенесём в базу)
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPYalkH0NydJkFa7fV-rqLCvbHUncOeTU",
+      authDomain: "the-8th-wonder-of-vibe-coding.firebaseapp.com",
+      projectId: "the-8th-wonder-of-vibe-coding",
+      storageBucket: "the-8th-wonder-of-vibe-coding.firebasestorage.app",
+      messagingSenderId: "593368676264",
+      appId: "1:593368676264:web:c36afe1e39dc312adb8f9d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Роли и ключевые слова (позже перенесём в коллекцию users, если нужно)
     const USERS = {
       'admin': { name: 'Админ', role: 'admin' },
       'alex':  { name: 'Алекс', role: 'friend' },
@@ -68,22 +90,37 @@
       'kate':  { name: 'Катя',  role: 'friend' }
     };
 
-    const DEFAULT_GAMES = [
-      { id: 1, title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (скидка до -50%)' },
-      { id: 2, title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (скидка до -67%)' },
-      { id: 3, title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (скидка до -75%)' }
-    ];
-
-    let games = JSON.parse(localStorage.getItem('coop_games')) || DEFAULT_GAMES;
-    let reactions = JSON.parse(localStorage.getItem('coop_reactions')) || {};
     let currentUser = JSON.parse(localStorage.getItem('coop_user')) || null;
+    let items = [];
+    let reactions = {};
 
-    function saveData() {
-      localStorage.setItem('coop_games', JSON.stringify(games));
-      localStorage.setItem('coop_reactions', JSON.stringify(reactions));
-    }
+    const syncStatus = document.getElementById('syncStatus');
 
-    function loginByKeyword() {
+    // Слушаем коллекцию items (игры, а позже фильмы/сериалы/аниме/YouTube)
+    onSnapshot(query(collection(db, "items"), orderBy("createdAt", "desc")), (snap) => {
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      syncStatus.textContent = "● Онлайн";
+      syncStatus.style.color = "#22c55e";
+      render();
+    }, (err) => {
+      syncStatus.textContent = "● Ошибка базы";
+      syncStatus.style.color = "#ef4444";
+      console.error(err);
+    });
+
+    // Слушаем коллекцию reactions (голоса друзей)
+    onSnapshot(collection(db, "reactions"), (snap) => {
+      const map = {};
+      snap.docs.forEach(d => {
+        const data = d.data();
+        if (!map[data.itemId]) map[data.itemId] = {};
+        map[data.itemId][data.userName] = { status: data.status, comment: data.comment };
+      });
+      reactions = map;
+      render();
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
       const code = document.getElementById('secretInput').value.trim().toLowerCase();
       if (USERS[code]) {
         currentUser = { key: code, ...USERS[code] };
@@ -91,39 +128,64 @@
         document.getElementById('secretInput').value = '';
         render();
       } else {
-        alert('Неверное ключевое слово. Для теста попробуй: admin, alex, max или kate');
+        alert('Неверное ключевое слово. Для теста: admin, alex, max или kate');
       }
-    }
+    });
 
-    function logout() {
+    document.getElementById('logoutBtn').addEventListener('click', () => {
       currentUser = null;
       localStorage.removeItem('coop_user');
       render();
-    }
+    });
 
-    function addGame() {
+    document.getElementById('addGameBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
       const title = document.getElementById('newTitle').value.trim();
       const genre = document.getElementById('newGenre').value.trim() || 'Кооп';
       const prices = document.getElementById('newPrices').value.trim() || 'уточнить';
       if (!title) return;
-      games.push({ id: Date.now(), title, genre, prices });
-      saveData();
+      const id = 'item_' + Date.now();
+      await setDoc(doc(db, "items", id), {
+        title, genre, prices, type: 'game', createdAt: Date.now()
+      });
       document.getElementById('newTitle').value = '';
       document.getElementById('newGenre').value = '';
       document.getElementById('newPrices').value = '';
-      render();
-    }
+    });
 
-    function setReaction(gameId) {
+    document.getElementById('seedBtn').addEventListener('click', async () => {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const defaults = [
+        { id: 'valheim', title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (скидка до -50%)' },
+        { id: 'drg', title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (скидка до -67%)' },
+        { id: 'ittakestwo', title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (скидка до -75%)' }
+      ];
+      for (const g of defaults) {
+        await setDoc(doc(db, "items", g.id), { ...g, type: 'game', createdAt: Date.now() });
+      }
+    });
+
+    window.deleteItem = async (id) => {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      if (confirm('Удалить эту карточку?')) {
+        await deleteDoc(doc(db, "items", id));
+      }
+    };
+
+    window.setReaction = async (itemId) => {
       if (!currentUser) return;
-      const status = document.getElementById(`sel-${gameId}`).value;
-      const comment = document.getElementById(`com-${gameId}`).value.trim();
-      if (!reactions[gameId]) reactions[gameId] = {};
-      reactions[gameId][currentUser.name] = { status, comment };
-      saveData();
-      render();
-    }
+      const status = document.getElementById(`sel-${itemId}`).value;
+      const comment = document.getElementById(`com-${itemId}`).value.trim();
+      const reactId = `${itemId}_${currentUser.key}`;
+      await setDoc(doc(db, "reactions", reactId), {
+        itemId,
+        userName: currentUser.name,
+        userKey: currentUser.key,
+        status,
+        comment,
+        updatedAt: Date.now()
+      });
+    };
 
     function render() {
       const statusEl = document.getElementById('userStatus');
@@ -137,7 +199,12 @@
       }
 
       const grid = document.getElementById('grid');
-      grid.innerHTML = games.map(g => {
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty">База пуста. Войди под ключевым словом <b>admin</b> и нажми «Заполнить примерами» или добавь свою игру.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(g => {
         const gameReacts = reactions[g.id] || {};
         const reactsHtml = Object.entries(gameReacts).map(([name, r]) =>
           `<div class="react-row"><span><b>${name}:</b> ${r.status}</span><span>${r.comment || ''}</span></div>`
@@ -152,13 +219,20 @@
               <option value="❌ Не хочу">❌ Не хочу</option>
             </select>
             <input type="text" id="com-${g.id}" placeholder="Почему?" style="flex:1;min-width:100px;" />
-            <button onclick="setReaction(${g.id})">Ок</button>
+            <button onclick="setReaction('${g.id}')">Ок</button>
           </div>
         ` : '';
 
+        const deleteBtn = (currentUser && currentUser.role === 'admin')
+          ? `<button class="danger" onclick="deleteItem('${g.id}')">Удалить</button>`
+          : '';
+
         return `
           <div class="card">
-            <h2>${g.title}</h2>
+            <div class="card-head">
+              <h2>${g.title}</h2>
+              ${deleteBtn}
+            </div>
             <div style="font-size:13px;color:#38bdf8;">${g.genre}</div>
             <div class="prices">${g.prices}</div>
             <div class="reactions">
@@ -169,8 +243,6 @@
         `;
       }).join('');
     }
-
-    render();
   </script>
 </body>
 </html>
