@@ -3,66 +3,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кооп-вишлист (Online)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ост-Индский Хаб — Вишлист для своих</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --danger: #ef4444;
+      /* Палитра настольной игры «Ост-Индская компания» */
+      --parchment: #f0e2c8;
+      --parchment-light: #f8f0df;
+      --parchment-dark: #dfd0b0;
+      --teal: #1f4347;          /* Тёмно-бирюзовый планшет / океан */
+      --teal-hover: #2a595f;
+      --wood: #3b2c20;          /* Тёмный орех / текст */
+      --wood-muted: #6b5644;    /* Приглушённая сепия */
+      --copper: #b85d34;        /* Терракота / сургуч / карточки ролей */
+      --gold: #c99738;          /* Латунь / золотые монеты */
+      --spice-green: #3d6e4c;   /* Зелёный товар (чай/специи) */
+      --danger: #9e2a2b;
+      --border: #bfa882;
+      --shadow: 0 4px 12px rgba(59, 44, 32, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 960px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #334155; }
-    .auth-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 14px; }
-    button { background: var(--accent); color: #0f172a; font-weight: 600; border: none; cursor: pointer; }
-    button.secondary { background: #334155; color: var(--text); }
-    button.danger { background: var(--danger); color: #fff; font-size: 12px; padding: 4px 8px; }
-    .badge { font-size: 12px; padding: 4px 8px; border-radius: 99px; background: #334155; color: var(--accent); display: inline-block; margin-top: 4px; }
-    .status-dot { font-size: 12px; color: #22c55e; margin-left: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #334155; }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card h2 { font-size: 18px; }
-    .prices { font-size: 13px; color: var(--muted); }
-    .reactions { border-top: 1px solid #334155; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-    .react-row { display: flex; justify-content: space-between; gap: 6px; background: rgba(15,23,42,0.5); padding: 6px 8px; border-radius: 6px; }
-    .admin-panel { background: #1e293b; border: 1px dashed var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 20px; display: none; flex-direction: column; gap: 10px; }
-    .admin-panel.open { display: flex; }
-    .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .empty { color: var(--muted); text-align: center; padding: 32px; grid-column: 1 / -1; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 250, 235, 0.7), transparent 60%),
+        radial-gradient(circle at 80% 90%, rgba(191, 168, 130, 0.35), transparent 60%),
+        var(--parchment);
+      color: var(--wood);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Шапка: слева вверху меню вкладок, справа — статус и вход */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--teal);
+      color: var(--parchment-light);
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      margin-right: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-dot {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      color: #a7f3d0;
+      font-weight: normal;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: rgba(248, 240, 223, 0.1);
+      color: var(--parchment-light);
+      border: 1px solid rgba(201, 151, 56, 0.45);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(248, 240, 223, 0.22);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--wood);
+      border-color: var(--parchment-light);
+    }
+
+    .auth-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .user-badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--parchment-light);
+      border: 1px solid rgba(201, 151, 56, 0.4);
+    }
+
+    input, select, button {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    input, select {
+      background: var(--parchment-light);
+      color: var(--wood);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+
+    input::placeholder { color: var(--wood-muted); }
+
+    .btn {
+      background: var(--copper);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn.secondary { background: #5c4b3c; color: var(--parchment-light); }
+    .btn.teal { background: var(--teal); color: var(--parchment-light); }
+    .btn.danger { background: var(--danger); font-size: 12px; padding: 4px 8px; }
+
+    /* Панель админа */
+    .admin-panel {
+      display: none;
+      background: var(--parchment-light);
+      border: 2px dashed var(--copper);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .admin-panel.open { display: block; }
+    .admin-panel h3 {
+      font-size: 16px;
+      color: var(--copper);
+      margin-bottom: 10px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .form-row input { flex: 1 1 160px; }
+
+    /* Заголовок текущей вкладки */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .section-head h1 { font-size: 24px; color: var(--teal); }
+    .section-count {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--wood-muted);
+    }
+
+    /* Сетка карточек */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--parchment-light);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      color: var(--wood);
+    }
+
+    .card-tag {
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--copper);
+      background: rgba(184, 93, 52, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .card-meta {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--wood-muted);
+    }
+
+    .card-link {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--teal);
+      align-self: flex-start;
+    }
+    .card-link:hover { color: var(--copper); border-bottom-color: var(--copper); }
+
+    .reactions {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+    }
+
+    .react-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--parchment-dark);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+
+    .react-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .react-controls input { flex: 1; min-width: 100px; padding: 6px 8px; }
+    .react-controls select { padding: 6px 8px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(248, 240, 223, 0.6);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--wood-muted);
+      font-family: system-ui, sans-serif;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Кооп-вишлист <span id="syncStatus" class="status-dot">● Подключение...</span></h1>
-      <span id="userStatus" class="badge">Режим: Гость (только просмотр)</span>
-    </div>
-    <div class="auth-box">
-      <input type="text" id="secretInput" placeholder="Ключевое слово..." />
-      <button id="loginBtn">Войти</button>
-      <button class="secondary" id="logoutBtn">Выйти</button>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <div class="nav-left">
+        <div class="brand">
+          🧭 Хаб Компании
+          <span id="syncStatus" class="sync-dot">● Подключение...</span>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="game">Игры</button>
+          <button class="tab-btn" data-tab="movie">Фильмы</button>
+          <button class="tab-btn" data-tab="series">Сериалы</button>
+          <button class="tab-btn" data-tab="youtube">YouTube</button>
+        </nav>
+      </div>
 
-  <section id="adminPanel" class="admin-panel">
-    <h3>Панель админа: добавить игру</h3>
-    <div class="form-row">
-      <input type="text" id="newTitle" placeholder="Название игры" />
-      <input type="text" id="newGenre" placeholder="Жанр (напр. Выживач)" />
-      <input type="text" id="newPrices" placeholder="Цены (₽ / ₸ / £)" />
-      <button id="addGameBtn">Добавить</button>
-      <button class="secondary" id="seedBtn">Заполнить примерами</button>
-    </div>
-  </section>
+      <div class="auth-area">
+        <span id="userStatus" class="user-badge">Гость</span>
+        <input type="text" id="secretInput" placeholder="Ключевое слово..." style="width:140px;padding:6px 9px;" />
+        <button class="btn" id="loginBtn">Войти</button>
+        <button class="btn secondary" id="logoutBtn" style="display:none;">Выйти</button>
+      </div>
+    </header>
 
-  <main id="grid" class="grid">
-    <div class="empty">Загрузка данных из облака...</div>
-  </main>
+    <section id="adminPanel" class="admin-panel">
+      <h3 id="adminHeading">Добавить запись в раздел «Игры»</h3>
+      <div class="form-row">
+        <input type="text" id="newTitle" placeholder="Название" />
+        <input type="text" id="newGenre" placeholder="Жанр / тема" />
+        <input type="text" id="newPrices" placeholder="Цены / длина / примечание" />
+        <input type="url" id="newLink" placeholder="Ссылка (Steam / Кинопоиск / YouTube)" />
+        <button class="btn teal" id="addItemBtn">Добавить</button>
+        <button class="btn secondary" id="seedBtn">Примеры игр</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h1 id="sectionTitle">Игры</h1>
+      <span id="sectionCount" class="section-count">0 записей</span>
+    </div>
+
+    <main id="grid" class="grid">
+      <div class="empty">Загрузка данных из облака...</div>
+    </main>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -82,7 +362,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Роли и ключевые слова (позже перенесём в коллекцию users, если нужно)
+    // Роли и ключевые слова
     const USERS = {
       'admin': { name: 'Админ', role: 'admin' },
       'alex':  { name: 'Алекс', role: 'friend' },
@@ -90,25 +370,43 @@
       'kate':  { name: 'Катя',  role: 'friend' }
     };
 
+    const TAB_LABELS = {
+      game: 'Игры',
+      movie: 'Фильмы',
+      series: 'Сериалы',
+      youtube: 'YouTube'
+    };
+
+    let currentTab = 'game';
     let currentUser = JSON.parse(localStorage.getItem('coop_user')) || null;
-    let items = [];
+    let allItems = [];
     let reactions = {};
 
     const syncStatus = document.getElementById('syncStatus');
 
-    // Слушаем коллекцию items (игры, а позже фильмы/сериалы/аниме/YouTube)
+    // Переключение вкладок
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    // Подписка на items
     onSnapshot(query(collection(db, "items"), orderBy("createdAt", "desc")), (snap) => {
-      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      allItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       syncStatus.textContent = "● Онлайн";
-      syncStatus.style.color = "#22c55e";
+      syncStatus.style.color = "#86efac";
       render();
     }, (err) => {
       syncStatus.textContent = "● Ошибка базы";
-      syncStatus.style.color = "#ef4444";
+      syncStatus.style.color = "#fca5a5";
       console.error(err);
     });
 
-    // Слушаем коллекцию reactions (голоса друзей)
+    // Подписка на reactions
     onSnapshot(collection(db, "reactions"), (snap) => {
       const map = {};
       snap.docs.forEach(d => {
@@ -120,6 +418,7 @@
       render();
     });
 
+    // Вход / выход
     document.getElementById('loginBtn').addEventListener('click', () => {
       const code = document.getElementById('secretInput').value.trim().toLowerCase();
       if (USERS[code]) {
@@ -128,7 +427,7 @@
         document.getElementById('secretInput').value = '';
         render();
       } else {
-        alert('Неверное ключевое слово. Для теста: admin, alex, max или kate');
+        alert('Неверное ключевое слово. Доступные тестовые: admin, alex, max, kate');
       }
     });
 
@@ -138,27 +437,31 @@
       render();
     });
 
-    document.getElementById('addGameBtn').addEventListener('click', async () => {
+    // Добавление записи в текущую вкладку
+    document.getElementById('addItemBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
       const title = document.getElementById('newTitle').value.trim();
-      const genre = document.getElementById('newGenre').value.trim() || 'Кооп';
-      const prices = document.getElementById('newPrices').value.trim() || 'уточнить';
+      const genre = document.getElementById('newGenre').value.trim() || TAB_LABELS[currentTab];
+      const prices = document.getElementById('newPrices').value.trim() || '';
+      const link = document.getElementById('newLink').value.trim() || '';
       if (!title) return;
       const id = 'item_' + Date.now();
       await setDoc(doc(db, "items", id), {
-        title, genre, prices, type: 'game', createdAt: Date.now()
+        title, genre, prices, link, type: currentTab, createdAt: Date.now()
       });
       document.getElementById('newTitle').value = '';
       document.getElementById('newGenre').value = '';
       document.getElementById('newPrices').value = '';
+      document.getElementById('newLink').value = '';
     });
 
+    // Стартовые примеры игр
     document.getElementById('seedBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
       const defaults = [
-        { id: 'valheim', title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (скидка до -50%)' },
-        { id: 'drg', title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (скидка до -67%)' },
-        { id: 'ittakestwo', title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (скидка до -75%)' }
+        { id: 'valheim', title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (до -50%)', link: 'https://store.steampowered.com/app/892970/Valheim/' },
+        { id: 'drg', title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (до -67%)', link: 'https://store.steampowered.com/app/548430/Deep_Rock_Galactic/' },
+        { id: 'ittakestwo', title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (до -75%)', link: 'https://store.steampowered.com/app/1426210/It_Takes_Two/' }
       ];
       for (const g of defaults) {
         await setDoc(doc(db, "items", g.id), { ...g, type: 'game', createdAt: Date.now() });
@@ -167,7 +470,7 @@
 
     window.deleteItem = async (id) => {
       if (!currentUser || currentUser.role !== 'admin') return;
-      if (confirm('Удалить эту карточку?')) {
+      if (confirm('Удалить эту запись?')) {
         await deleteDoc(doc(db, "items", id));
       }
     };
@@ -189,57 +492,82 @@
 
     function render() {
       const statusEl = document.getElementById('userStatus');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const secretInput = document.getElementById('secretInput');
       const adminPanel = document.getElementById('adminPanel');
+
       if (currentUser) {
-        statusEl.textContent = `Вы: ${currentUser.name} (${currentUser.role})`;
+        statusEl.textContent = `${currentUser.name} (${currentUser.role})`;
+        loginBtn.style.display = 'none';
+        secretInput.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
         adminPanel.classList.toggle('open', currentUser.role === 'admin');
       } else {
-        statusEl.textContent = 'Режим: Гость (только просмотр)';
+        statusEl.textContent = 'Гость';
+        loginBtn.style.display = 'inline-block';
+        secretInput.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
         adminPanel.classList.remove('open');
       }
 
+      document.getElementById('sectionTitle').textContent = TAB_LABELS[currentTab];
+      document.getElementById('adminHeading').textContent = `Добавить в раздел «${TAB_LABELS[currentTab]}»`;
+
+      const filtered = allItems.filter(item => (item.type || 'game') === currentTab);
+      document.getElementById('sectionCount').textContent = `${filtered.length} зап.`;
+
       const grid = document.getElementById('grid');
-      if (items.length === 0) {
-        grid.innerHTML = `<div class="empty">База пуста. Войди под ключевым словом <b>admin</b> и нажми «Заполнить примерами» или добавь свою игру.</div>`;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">В разделе «${TAB_LABELS[currentTab]}» пока пусто. ${currentUser?.role === 'admin' ? 'Добавь первую запись выше!' : ''}</div>`;
         return;
       }
 
-      grid.innerHTML = items.map(g => {
-        const gameReacts = reactions[g.id] || {};
-        const reactsHtml = Object.entries(gameReacts).map(([name, r]) =>
+      grid.innerHTML = filtered.map(item => {
+        const itemReacts = reactions[item.id] || {};
+        const reactsHtml = Object.entries(itemReacts).map(([name, r]) =>
           `<div class="react-row"><span><b>${name}:</b> ${r.status}</span><span>${r.comment || ''}</span></div>`
-        ).join('') || '<span style="color:#64748b;font-size:12px;">Пока никто не проголосовал</span>';
+        ).join('') || '<span style="color:#6b5644;font-size:12px;">Пока никто не проголосовал</span>';
 
         const controlsHtml = currentUser ? `
-          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-            <select id="sel-${g.id}">
+          <div class="react-controls">
+            <select id="sel-${item.id}">
               <option value="🔥 Очень хочу">🔥 Очень хочу</option>
               <option value="👍 Не против">👍 Не против</option>
               <option value="🤔 Есть нюанс">🤔 Есть нюанс</option>
               <option value="❌ Не хочу">❌ Не хочу</option>
             </select>
-            <input type="text" id="com-${g.id}" placeholder="Почему?" style="flex:1;min-width:100px;" />
-            <button onclick="setReaction('${g.id}')">Ок</button>
+            <input type="text" id="com-${item.id}" placeholder="Почему?" />
+            <button class="btn teal" onclick="setReaction('${item.id}')">Ок</button>
           </div>
         ` : '';
 
         const deleteBtn = (currentUser && currentUser.role === 'admin')
-          ? `<button class="danger" onclick="deleteItem('${g.id}')">Удалить</button>`
+          ? `<button class="btn danger" onclick="deleteItem('${item.id}')">Удалить</button>`
+          : '';
+
+        const linkHtml = item.link
+          ? `<a class="card-link" href="${item.link}" target="_blank" rel="noopener noreferrer">Открыть ссылку ↗</a>`
+          : '';
+
+        const metaHtml = item.prices
+          ? `<div class="card-meta">${item.prices}</div>`
           : '';
 
         return `
-          <div class="card">
+          <article class="card">
             <div class="card-head">
-              <h2>${g.title}</h2>
+              <h2>${item.title}</h2>
               ${deleteBtn}
             </div>
-            <div style="font-size:13px;color:#38bdf8;">${g.genre}</div>
-            <div class="prices">${g.prices}</div>
+            <span class="card-tag">${item.genre}</span>
+            ${metaHtml}
+            ${linkHtml}
             <div class="reactions">
               ${reactsHtml}
               ${controlsHtml}
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
