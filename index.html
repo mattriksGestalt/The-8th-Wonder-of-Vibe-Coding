@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кооп-вишлист</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --mid: #eab308;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 960px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #334155; }
+    .auth-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 14px; }
+    button { background: var(--accent); color: #0f172a; font-weight: 600; border: none; cursor: pointer; }
+    button.secondary { background: #334155; color: var(--text); }
+    .badge { font-size: 12px; padding: 4px 8px; border-radius: 99px; background: #334155; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #334155; }
+    .card h2 { font-size: 18px; }
+    .prices { font-size: 13px; color: var(--muted); }
+    .reactions { border-top: 1px solid #334155; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .react-row { display: flex; justify-content: space-between; gap: 6px; background: rgba(15,23,42,0.5); padding: 6px 8px; border-radius: 6px; }
+    .admin-panel { background: #1e293b; border: 1px dashed var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 20px; display: none; flex-direction: column; gap: 10px; }
+    .admin-panel.open { display: flex; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Кооп-вишлист 🎮</h1>
+      <span id="userStatus" class="badge">Режим: Гость (только просмотр)</span>
+    </div>
+    <div class="auth-box">
+      <input type="text" id="secretInput" placeholder="Ключевое слово..." />
+      <button onclick="loginByKeyword()">Войти</button>
+      <button class="secondary" onclick="logout()">Выйти</button>
+    </div>
+  </header>
+
+  <section id="adminPanel" class="admin-panel">
+    <h3>Панель админа: добавить игру</h3>
+    <div class="form-row">
+      <input type="text" id="newTitle" placeholder="Название игры" />
+      <input type="text" id="newGenre" placeholder="Жанр (напр. Выживач)" />
+      <input type="text" id="newPrices" placeholder="Цены (₽ / ₸ / £)" />
+      <button onclick="addGame()">Добавить</button>
+    </div>
+  </section>
+
+  <main id="grid" class="grid"></main>
+
+  <script>
+    // Временные ключевые слова для теста (потом перенесём в базу)
+    const USERS = {
+      'admin': { name: 'Админ', role: 'admin' },
+      'alex':  { name: 'Алекс', role: 'friend' },
+      'max':   { name: 'Макс',  role: 'friend' },
+      'kate':  { name: 'Катя',  role: 'friend' }
+    };
+
+    const DEFAULT_GAMES = [
+      { id: 1, title: 'Valheim', genre: 'Выживач / Стройка', prices: '435 ₽ / 2600 ₸ / £15.49 (скидка до -50%)' },
+      { id: 2, title: 'Deep Rock Galactic', genre: 'Шутер / Кооп', prices: '799 ₽ / 4500 ₸ / £24.99 (скидка до -67%)' },
+      { id: 3, title: 'It Takes Two', genre: 'Сюжет / Платформер', prices: '1299 ₽ / 7990 ₸ / £34.99 (скидка до -75%)' }
+    ];
+
+    let games = JSON.parse(localStorage.getItem('coop_games')) || DEFAULT_GAMES;
+    let reactions = JSON.parse(localStorage.getItem('coop_reactions')) || {};
+    let currentUser = JSON.parse(localStorage.getItem('coop_user')) || null;
+
+    function saveData() {
+      localStorage.setItem('coop_games', JSON.stringify(games));
+      localStorage.setItem('coop_reactions', JSON.stringify(reactions));
+    }
+
+    function loginByKeyword() {
+      const code = document.getElementById('secretInput').value.trim().toLowerCase();
+      if (USERS[code]) {
+        currentUser = { key: code, ...USERS[code] };
+        localStorage.setItem('coop_user', JSON.stringify(currentUser));
+        document.getElementById('secretInput').value = '';
+        render();
+      } else {
+        alert('Неверное ключевое слово. Для теста попробуй: admin, alex, max или kate');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('coop_user');
+      render();
+    }
+
+    function addGame() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const title = document.getElementById('newTitle').value.trim();
+      const genre = document.getElementById('newGenre').value.trim() || 'Кооп';
+      const prices = document.getElementById('newPrices').value.trim() || 'уточнить';
+      if (!title) return;
+      games.push({ id: Date.now(), title, genre, prices });
+      saveData();
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newGenre').value = '';
+      document.getElementById('newPrices').value = '';
+      render();
+    }
+
+    function setReaction(gameId) {
+      if (!currentUser) return;
+      const status = document.getElementById(`sel-${gameId}`).value;
+      const comment = document.getElementById(`com-${gameId}`).value.trim();
+      if (!reactions[gameId]) reactions[gameId] = {};
+      reactions[gameId][currentUser.name] = { status, comment };
+      saveData();
+      render();
+    }
+
+    function render() {
+      const statusEl = document.getElementById('userStatus');
+      const adminPanel = document.getElementById('adminPanel');
+      if (currentUser) {
+        statusEl.textContent = `Вы: ${currentUser.name} (${currentUser.role})`;
+        adminPanel.classList.toggle('open', currentUser.role === 'admin');
+      } else {
+        statusEl.textContent = 'Режим: Гость (только просмотр)';
+        adminPanel.classList.remove('open');
+      }
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = games.map(g => {
+        const gameReacts = reactions[g.id] || {};
+        const reactsHtml = Object.entries(gameReacts).map(([name, r]) =>
+          `<div class="react-row"><span><b>${name}:</b> ${r.status}</span><span>${r.comment || ''}</span></div>`
+        ).join('') || '<span style="color:#64748b;font-size:12px;">Пока никто не проголосовал</span>';
+
+        const controlsHtml = currentUser ? `
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <select id="sel-${g.id}">
+              <option value="🔥 Очень хочу">🔥 Очень хочу</option>
+              <option value="👍 Не против">👍 Не против</option>
+              <option value="🤔 Есть нюанс">🤔 Есть нюанс</option>
+              <option value="❌ Не хочу">❌ Не хочу</option>
+            </select>
+            <input type="text" id="com-${g.id}" placeholder="Почему?" style="flex:1;min-width:100px;" />
+            <button onclick="setReaction(${g.id})">Ок</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="card">
+            <h2>${g.title}</h2>
+            <div style="font-size:13px;color:#38bdf8;">${g.genre}</div>
+            <div class="prices">${g.prices}</div>
+            <div class="reactions">
+              ${reactsHtml}
+              ${controlsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
