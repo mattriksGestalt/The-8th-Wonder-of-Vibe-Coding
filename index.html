@@ -24,22 +24,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(-10px) scaleY(0.96); }
-      to { opacity: 1; transform: translateY(0) scaleY(1); }
-    }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes panelReveal { from { opacity: 0; transform: translateY(-10px) scaleY(0.96); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
 
     body {
       font-family: Georgia, "Times New Roman", serif;
@@ -80,30 +68,11 @@
       animation: slideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .brand {
-      font-size: clamp(18px, 1.25vw, 24px);
-      font-weight: bold;
-      color: var(--gold);
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(201, 151, 56, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .brand { font-size: clamp(18px, 1.25vw, 24px); font-weight: bold; color: var(--gold); padding-bottom: 10px; border-bottom: 1px solid rgba(201, 151, 56, 0.35); display: flex; flex-direction: column; gap: 4px; }
     .sync-dot { font-family: system-ui, sans-serif; font-size: 12px; color: #86efac; font-weight: 600; }
-    .rail-label {
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(248, 240, 223, 0.65);
-    }
-
+    .rail-label { font-family: system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(248, 240, 223, 0.65); }
     .tabs { display: flex; flex-direction: column; gap: 7px; }
     .tab-btn {
-      position: relative;
-      overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
       text-align: left;
       background: rgba(248, 240, 223, 0.08);
@@ -119,17 +88,7 @@
     .tab-btn:hover { transform: translateX(5px); background: rgba(248, 240, 223, 0.18); border-color: var(--gold); }
     .tab-btn.active { background: var(--gold); color: var(--wood); border-color: var(--parchment-light); transform: translateX(4px); }
 
-    .rail-future {
-      margin-top: 8px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(201, 151, 56, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      color: rgba(248, 240, 223, 0.72);
-    }
+    .rail-future { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(201, 151, 56, 0.3); display: flex; flex-direction: column; gap: 7px; font-family: system-ui, sans-serif; font-size: 12px; color: rgba(248, 240, 223, 0.72); }
     .future-item { padding: 8px 11px; border-radius: 8px; background: rgba(0, 0, 0, 0.18); border: 1px dashed rgba(201, 151, 56, 0.3); }
 
     .main-col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -150,45 +109,22 @@
     .section-head-left { display: flex; align-items: baseline; gap: 12px; }
     .section-head h1 { font-size: clamp(24px, 1.8vw, 34px); color: var(--teal); }
     .section-count { font-family: system-ui, sans-serif; font-size: 13px; color: var(--wood-muted); }
-
-    .sort-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-      color: var(--wood-muted);
-    }
+    .sort-bar { display: flex; align-items: center; gap: 8px; font-family: system-ui, sans-serif; font-size: 13px; color: var(--wood-muted); }
 
     input, select, button { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; border-radius: 9px; }
-    input, select {
-      background: var(--parchment-light);
-      color: var(--wood);
-      border: 1px solid var(--border);
-      padding: 8px 11px;
-    }
+    input, select { background: var(--parchment-light); color: var(--wood); border: 1px solid var(--border); padding: 8px 11px; }
     input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31, 67, 71, 0.14); }
 
-    .btn {
-      position: relative;
-      overflow: hidden;
-      background: var(--copper);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.18s ease, filter 0.18s ease;
-    }
+    .btn { background: var(--copper); color: #fff; border: none; padding: 8px 14px; font-weight: 600; cursor: pointer; transition: transform 0.18s ease, filter 0.18s ease; }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .btn:active { transform: translateY(0) scale(0.98); }
     .btn.secondary { background: #5c4b3c; color: var(--parchment-light); }
     .btn.teal { background: var(--teal); color: var(--parchment-light); }
     .btn.gold { background: var(--gold); color: var(--wood); }
-    .btn.danger { background: var(--danger); font-size: 12px; padding: 5px 10px; }
+    .btn.danger { background: var(--danger); color: #fff; font-size: 12px; padding: 5px 10px; }
     .btn.sm { padding: 6px 10px; font-size: 12px; }
 
-    .admin-panel {
+    .creator-panel {
       display: none;
       background: var(--parchment-light);
       border: 2px dashed var(--copper);
@@ -197,10 +133,30 @@
       box-shadow: var(--shadow);
       transform-origin: top center;
     }
-    .admin-panel.open { display: flex; flex-direction: column; gap: 14px; animation: panelReveal 0.3s ease both; }
-    .admin-panel h3 { font-size: 15px; color: var(--copper); margin-bottom: 8px; }
+    .creator-panel.open { display: flex; flex-direction: column; gap: 14px; animation: panelReveal 0.3s ease both; }
+    .creator-panel h3 { font-size: 15px; color: var(--copper); margin-bottom: 8px; }
     .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .form-row input { flex: 1 1 165px; }
+
+    .participants-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .participants-picker label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--parchment-dark);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
 
     .grid {
       display: grid;
@@ -222,128 +178,87 @@
       animation: slideInUp 0.35s ease both;
     }
 
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .card-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .card h2 { font-size: 22px; color: var(--wood); }
-    .card-desc { font-family: system-ui, sans-serif; font-size: 14px; color: var(--wood); line-height: 1.4; }
+    .card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-    .card-meta-line {
+    .status-badge {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--parchment-dark);
+      color: var(--wood);
+    }
+    .status-badge.waiting { background: rgba(201, 151, 56, 0.22); color: #7a5200; border-color: var(--gold); }
+    .status-badge.progress { background: rgba(31, 67, 71, 0.16); color: var(--teal); border-color: var(--teal); }
+    .status-badge.done { background: rgba(31, 122, 70, 0.16); color: var(--sale); border-color: var(--sale); }
+
+    .card-desc { font-family: system-ui, sans-serif; font-size: 14px; color: var(--wood); line-height: 1.4; }
+    .card-meta-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: system-ui, sans-serif; font-size: 12px; color: var(--wood-muted); }
+    .players-pill { background: rgba(31, 67, 71, 0.1); color: var(--teal); font-weight: 700; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-family: system-ui, sans-serif; }
+
+    .members-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      color: var(--wood-muted);
-    }
-
-    .players-pill {
-      background: rgba(31, 67, 71, 0.1);
-      color: var(--teal);
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-family: system-ui, sans-serif;
-      align-self: flex-start;
-    }
-
-    .steam-banner {
-      width: 100%;
-      aspect-ratio: 460 / 215;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--teal-dark);
-      display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      background: rgba(223, 208, 176, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
     }
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--parchment-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px 3px 4px;
+      font-size: 11px;
+    }
+    .member-remove {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .steam-banner { width: 100%; aspect-ratio: 460 / 215; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--teal-dark); display: flex; align-items: center; justify-content: center; }
     .steam-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .price-box {
-      background: var(--parchment-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-    }
+    .price-box { background: var(--parchment-dark); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-family: system-ui, sans-serif; font-size: 13px; }
     .price-sale { color: var(--sale); font-weight: 700; }
 
     .tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .card-tag {
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--copper);
-      background: rgba(184, 93, 52, 0.13);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
+    .card-tag { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--copper); background: rgba(184, 93, 52, 0.13); padding: 3px 9px; border-radius: 999px; }
 
     .links-row { display: flex; flex-wrap: wrap; gap: 7px; font-family: system-ui, sans-serif; }
-    .ext-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--teal);
-      text-decoration: none;
-      background: rgba(31, 67, 71, 0.08);
-      border: 1px solid rgba(31, 67, 71, 0.25);
-      padding: 5px 9px;
-      border-radius: 8px;
-      transition: background 0.15s ease;
-    }
+    .ext-link { font-size: 12px; font-weight: 600; color: var(--teal); text-decoration: none; background: rgba(31, 67, 71, 0.08); border: 1px solid rgba(31, 67, 71, 0.25); padding: 5px 9px; border-radius: 8px; }
     .ext-link:hover { background: rgba(31, 67, 71, 0.18); }
 
-    .card-tabs {
-      display: flex;
-      gap: 6px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      font-family: system-ui, sans-serif;
-    }
-    .subtab-btn {
-      flex: 1;
-      padding: 7px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--parchment);
-      color: var(--wood);
-      cursor: pointer;
-    }
+    .card-tabs { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; font-family: system-ui, sans-serif; }
+    .subtab-btn { flex: 1; padding: 7px 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--parchment); color: var(--wood); cursor: pointer; }
     .subtab-btn.active { background: var(--teal); color: var(--parchment-light); border-color: var(--teal); }
 
     .votes-head { display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 8px; }
     .votes-counter { font-weight: 700; color: var(--teal); }
-
     .vote-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .vote-btn { padding: 7px 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--parchment); color: var(--wood); cursor: pointer; }
     .vote-btn.active { background: var(--gold); color: var(--wood); border-color: var(--wood); }
-
     .votes-list { display: flex; flex-direction: column; gap: 5px; font-family: system-ui, sans-serif; font-size: 12px; }
     .vote-row { display: flex; justify-content: space-between; align-items: center; background: var(--parchment-dark); padding: 6px 9px; border-radius: 7px; }
     .vote-user { display: flex; align-items: center; gap: 6px; }
 
-    .chat-box {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(223, 208, 176, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      margin-bottom: 8px;
-      font-family: system-ui, sans-serif;
-      font-size: 12px;
-    }
+    .chat-box { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; background: rgba(223, 208, 176, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-bottom: 8px; font-family: system-ui, sans-serif; font-size: 12px; }
     .chat-msg { background: var(--parchment-light); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
     .chat-msg-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--wood-muted); font-size: 11px; }
     .chat-msg img { max-width: 100%; max-height: 150px; border-radius: 6px; object-fit: contain; align-self: flex-start; }
@@ -351,22 +266,8 @@
     .chat-form-row { display: flex; gap: 6px; }
     .chat-form-row input { flex: 1; padding: 7px 9px; font-size: 12px; }
 
-    .avatar {
-      width: clamp(56px, 4.2vw, 84px);
-      height: clamp(56px, 4.2vw, 84px);
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: var(--parchment-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--wood);
-      flex-shrink: 0;
-    }
-    .avatar.sm { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
+    .avatar { width: clamp(56px, 4.2vw, 84px); height: clamp(56px, 4.2vw, 84px); border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: var(--parchment-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--wood); flex-shrink: 0; }
+    .avatar.sm { width: 22px; height: 22px; font-size: 10px; border-width: 1.5px; }
 
     .profile-rail {
       position: sticky;
@@ -394,16 +295,20 @@
     .profile-actions { width: 100%; display: flex; flex-direction: column; gap: 8px; }
     .profile-actions input { width: 100%; }
 
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 24px;
-      background: rgba(248, 240, 223, 0.75);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      color: var(--wood-muted);
-      font-family: system-ui, sans-serif;
+    .audio-box {
+      width: 100%;
+      background: var(--parchment-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
     }
+    .audio-box audio { width: 100%; height: 32px; }
+
+    .empty { grid-column: 1 / -1; text-align: center; padding: 60px 24px; background: rgba(248, 240, 223, 0.75); border: 1px dashed var(--border); border-radius: 14px; color: var(--wood-muted); font-family: system-ui, sans-serif; }
 
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 200px minmax(0, 1fr); min-height: auto; }
@@ -413,17 +318,13 @@
       .profile-actions input { width: 170px; }
       .points-box { width: auto; }
     }
-
     @media (max-width: 760px) {
       .app-shell { grid-template-columns: 1fr; }
       .tabs { flex-direction: row; flex-wrap: wrap; }
       .tab-btn { flex: 1 1 120px; text-align: center; }
       .grid { grid-template-columns: 1fr; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -448,11 +349,16 @@
     </aside>
 
     <main class="main-col">
-      <section id="adminPanel" class="admin-panel">
+      <section id="creatorPanel" class="creator-panel">
         <div>
-          <h3 id="adminHeading">Добавить запись в раздел «Игры»</h3>
+          <h3 id="creatorHeading">Добавить запись в раздел «Игры»</h3>
           <div class="form-row">
             <input type="text" id="newTitle" placeholder="Название игры*" />
+            <select id="newStatus">
+              <option value="waiting">Ожидание сбора</option>
+              <option value="progress">В процессе прохождения</option>
+              <option value="done">Завершена</option>
+            </select>
             <input type="text" id="newDesc" placeholder="Короткое описание (1 предложение)" />
             <input type="text" id="newPlayers" placeholder="Игроки (напр. 1–4)" />
             <input type="text" id="newSteamId" placeholder="Steam AppID (напр. 892970)" />
@@ -465,12 +371,15 @@
             <input type="number" id="newMaxSale" placeholder="Макс. скидка SteamDB %" min="0" max="99" />
             <input type="text" id="newGenres" placeholder="Жанры / теги через запятую" />
             <button class="btn teal" id="addItemBtn">Добавить</button>
-            <button class="btn secondary" id="seedBtn">Примеры игр</button>
+            <button class="btn secondary" id="seedBtn" style="display:none;">Примеры игр</button>
+          </div>
+          <div class="participants-picker" id="newParticipantsPicker">
+            <b>Для кого карточка:</b>
           </div>
         </div>
 
-        <div>
-          <h3>Баллы участников</h3>
+        <div id="adminPointsSection" style="display:none;">
+          <h3>Баллы участников (админ)</h3>
           <div class="form-row">
             <select id="pointsUserSelect"></select>
             <input type="number" id="pointsDelta" placeholder="± баллы" style="max-width:140px;" />
@@ -516,6 +425,17 @@
         <button class="btn" id="loginBtn">Войти</button>
         <button class="btn secondary" id="logoutBtn" style="display:none;">Выйти</button>
       </div>
+
+      <div class="audio-box">
+        <div class="profile-rail-title">Трек хаба</div>
+        <div id="audioTitle" style="color:#6b5644;">Трек не загружен</div>
+        <audio id="hubAudio" controls loop preload="metadata"></audio>
+        <div id="adminAudioControls" style="display:none;flex-direction:column;gap:6px;">
+          <input type="file" id="audioInput" accept="audio/*" style="display:none;" />
+          <button class="btn teal sm" id="audioUploadBtn">Загрузить трек (до 700 КБ)</button>
+          <button class="btn danger sm" id="audioClearBtn">Удалить трек</button>
+        </div>
+      </div>
     </aside>
   </div>
 
@@ -535,13 +455,18 @@
     };
 
     const STARTING_POINTS = 100;
-    const TOTAL_USERS = 4;
 
     const USERS = {
       'admin': { name: 'Админ', role: 'admin' },
       'alex':  { name: 'Алекс', role: 'friend' },
       'max':   { name: 'Макс',  role: 'friend' },
       'kate':  { name: 'Катя',  role: 'friend' }
+    };
+
+    const STATUS_LABELS = {
+      waiting: 'Ожидание сбора',
+      progress: 'В процессе прохождения',
+      done: 'Завершена'
     };
 
     const TAB_LABELS = { game: 'Игры', movie: 'Фильмы', series: 'Сериалы', youtube: 'YouTube' };
@@ -557,10 +482,21 @@
     let reactions = {};
     let profiles = {};
     let chats = {};
+    let hubAudioData = null;
+    let userInteractedForAudio = false;
     const cardSubTabs = {};
     const pendingChatImages = {};
 
     const syncStatus = document.getElementById('syncStatus');
+    const hubAudio = document.getElementById('hubAudio');
+
+    // Разрешаем автовоспроизведение трека после первого клика на странице
+    window.addEventListener('pointerdown', () => {
+      userInteractedForAudio = true;
+      if (hubAudioData?.dataUrl && hubAudio.paused) {
+        hubAudio.play().catch(() => {});
+      }
+    }, { passive: true });
 
     function escapeHtml(str = '') {
       return String(str)
@@ -570,9 +506,12 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatDate(ts) {
+    function formatDateTime(ts) {
       if (!ts) return '—';
-      return new Date(ts).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      return new Date(ts).toLocaleString('ru-RU', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
     }
 
     function avatarHtml(key, name, sizeClass = '') {
@@ -629,6 +568,27 @@
       return `${escapeHtml(cleanRaw)} <span class="price-sale">(${escapeHtml(saleLabel)})</span>`;
     }
 
+    function renderParticipantsPicker() {
+      const picker = document.getElementById('newParticipantsPicker');
+      const defaultKey = currentUser?.key || 'admin';
+      const checkboxes = Object.entries(USERS).map(([k, u]) => {
+        const checked = k === defaultKey || k === 'admin' ? 'checked' : '';
+        return `<label><input type="checkbox" class="new-part-cb" value="${k}" ${checked} /> ${escapeHtml(u.name)}</label>`;
+      }).join('');
+      picker.innerHTML = `<b>Для кого карточка:</b> ${checkboxes}`;
+    }
+
+    function getItemParticipants(item) {
+      if (Array.isArray(item.participants) && item.participants.length) return item.participants;
+      return Object.keys(USERS);
+    }
+
+    function canAccessItem(item) {
+      if (!currentUser) return false;
+      if (currentUser.role === 'admin') return true;
+      return getItemParticipants(item).includes(currentUser.key);
+    }
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -661,8 +621,7 @@
         if (!map[data.itemId]) map[data.itemId] = {};
         map[data.itemId][data.userKey || data.userName] = {
           userName: data.userName,
-          status: data.status,
-          comment: data.comment
+          status: data.status
         };
       });
       reactions = map;
@@ -687,6 +646,22 @@
       render();
     });
 
+    onSnapshot(doc(db, "site_audio", "track"), (snap) => {
+      hubAudioData = snap.exists() ? snap.data() : null;
+      const titleEl = document.getElementById('audioTitle');
+      if (hubAudioData?.dataUrl) {
+        titleEl.textContent = hubAudioData.name || 'Фоновый трек';
+        if (hubAudio.src !== hubAudioData.dataUrl) {
+          hubAudio.src = hubAudioData.dataUrl;
+          if (userInteractedForAudio) hubAudio.play().catch(() => {});
+        }
+      } else {
+        titleEl.textContent = 'Трек не загружен';
+        hubAudio.removeAttribute('src');
+        hubAudio.load();
+      }
+    });
+
     document.getElementById('loginBtn').addEventListener('click', async () => {
       const code = document.getElementById('secretInput').value.trim().toLowerCase();
       if (!USERS[code]) return alert('Неверное ключевое слово. Тестовые: admin, alex, max, kate');
@@ -696,6 +671,7 @@
       if (!profiles[code]) {
         await setDoc(doc(db, "users", code), { name: USERS[code].name, role: USERS[code].role, points: STARTING_POINTS, avatarUrl: '' }, { merge: true });
       }
+      renderParticipantsPicker();
       render();
     });
 
@@ -714,6 +690,32 @@
       e.target.value = '';
     });
 
+    document.getElementById('audioUploadBtn').addEventListener('click', () => document.getElementById('audioInput').click());
+    document.getElementById('audioInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || currentUser?.role !== 'admin') return;
+      if (file.size > 720 * 1024) {
+        alert('Файл больше 720 КБ — для Firestore лучше взять короткий трек/луп.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        await setDoc(doc(db, "site_audio", "track"), {
+          name: file.name,
+          dataUrl: reader.result,
+          updatedAt: Date.now()
+        });
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('audioClearBtn').addEventListener('click', async () => {
+      if (currentUser?.role !== 'admin') return;
+      if (confirm('Удалить трек хаба?')) await deleteDoc(doc(db, "site_audio", "track"));
+    });
+
     document.getElementById('applyPointsBtn').addEventListener('click', async () => {
       if (!currentUser || currentUser.role !== 'admin') return;
       const targetKey = document.getElementById('pointsUserSelect').value;
@@ -729,12 +731,15 @@
     });
 
     document.getElementById('addItemBtn').addEventListener('click', async () => {
-      if (!currentUser || currentUser.role !== 'admin') return;
+      if (!currentUser) return;
       const title = document.getElementById('newTitle').value.trim();
       if (!title) return;
+      const selectedParts = Array.from(document.querySelectorAll('.new-part-cb:checked')).map(cb => cb.value);
+      if (!selectedParts.includes(currentUser.key)) selectedParts.push(currentUser.key);
       const id = 'item_' + Date.now();
       await setDoc(doc(db, "items", id), {
         title,
+        status: document.getElementById('newStatus').value,
         description: document.getElementById('newDesc').value.trim(),
         players: document.getElementById('newPlayers').value.trim() || '1–4 игрока',
         steamAppId: document.getElementById('newSteamId').value.trim(),
@@ -744,6 +749,7 @@
         priceKzt: document.getElementById('newPriceKzt').value.trim(),
         maxDiscount: document.getElementById('newMaxSale').value.trim(),
         genres: document.getElementById('newGenres').value.trim(),
+        participants: selectedParts,
         addedBy: currentUser.name,
         addedByKey: currentUser.key,
         type: currentTab,
@@ -754,10 +760,10 @@
     });
 
     document.getElementById('seedBtn').addEventListener('click', async () => {
-      if (!currentUser || currentUser.role !== 'admin') return;
+      if (currentUser?.role !== 'admin') return;
       const samples = [
-        { id: 'valheim', title: 'Valheim', description: 'Исследование сурового мира викингов, стройка баз и боссы в коопе.', players: '1–10 игроков', steamAppId: '892970', priceGbp: '£15.49', priceRub: '435 ₽', priceKzt: '2600 ₸', maxDiscount: '50', genres: 'Выживач, Стройка, Кооп' },
-        { id: 'drg', title: 'Deep Rock Galactic', description: 'Кооперативный шутер про дворфов-шахтёров в процедурных пещерах.', players: '1–4 игрока', steamAppId: '548430', priceGbp: '£24.99', priceRub: '799 ₽', priceKzt: '4500 ₸', maxDiscount: '67', genres: 'Шутер, Дворфы, Кооп' }
+        { id: 'valheim', title: 'Valheim', status: 'waiting', description: 'Исследование мира викингов, стройка баз и боссы в коопе.', players: '1–10 игроков', steamAppId: '892970', priceGbp: '£15.49', priceRub: '435 ₽', priceKzt: '2600 ₸', maxDiscount: '50', genres: 'Выживач, Стройка, Кооп', participants: Object.keys(USERS) },
+        { id: 'drg', title: 'Deep Rock Galactic', status: 'progress', description: 'Кооперативный шутер про дворфов-шахтёров в пещерах.', players: '1–4 игрока', steamAppId: '548430', priceGbp: '£24.99', priceRub: '799 ₽', priceKzt: '4500 ₸', maxDiscount: '67', genres: 'Шутер, Дворфы, Кооп', participants: Object.keys(USERS) }
       ];
       for (const g of samples) {
         await setDoc(doc(db, "items", g.id), { ...g, addedBy: currentUser.name, addedByKey: currentUser.key, type: 'game', createdAt: Date.now() }, { merge: true });
@@ -765,8 +771,38 @@
     });
 
     window.deleteItem = async (id) => {
-      if (!currentUser || currentUser.role !== 'admin') return;
-      if (confirm('Удалить запись?')) await deleteDoc(doc(db, "items", id));
+      const item = allItems.find(x => x.id === id);
+      if (!currentUser || !item) return;
+      const canDelete = currentUser.role === 'admin' || item.addedByKey === currentUser.key;
+      if (!canDelete) return;
+      if (confirm('Удалить эту карточку?')) await deleteDoc(doc(db, "items", id));
+    };
+
+    window.changeItemStatus = async (id, status) => {
+      const item = allItems.find(x => x.id === id);
+      if (!currentUser || !item) return;
+      if (currentUser.role !== 'admin' && item.addedByKey !== currentUser.key) return;
+      await updateDoc(doc(db, "items", id), { status });
+    };
+
+    window.joinItem = async (id) => {
+      if (!currentUser) return;
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      const list = Array.from(new Set([...getItemParticipants(item), currentUser.key]));
+      await updateDoc(doc(db, "items", id), { participants: list });
+    };
+
+    window.leaveItem = async (id, targetKey) => {
+      if (!currentUser) return;
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      const keyToRemove = targetKey || currentUser.key;
+      if (currentUser.role !== 'admin' && keyToRemove !== currentUser.key) return;
+      const list = getItemParticipants(item).filter(k => k !== keyToRemove);
+      await updateDoc(doc(db, "items", id), { participants: list });
+      // Удаляем реакцию вышедшего пользователя, чтобы счётчик уменьшился; сообщения в чате остаются
+      await deleteDoc(doc(db, "reactions", `${id}_${keyToRemove}`)).catch(() => {});
     };
 
     window.setCardSubTab = (itemId, tab) => {
@@ -775,7 +811,8 @@
     };
 
     window.setVote = async (itemId, status) => {
-      if (!currentUser) return;
+      const item = allItems.find(x => x.id === itemId);
+      if (!currentUser || !item || !canAccessItem(item)) return;
       await setDoc(doc(db, "reactions", `${itemId}_${currentUser.key}`), {
         itemId,
         userName: currentUser.name,
@@ -793,7 +830,8 @@
     };
 
     window.sendChatMessage = async (itemId) => {
-      if (!currentUser) return;
+      const item = allItems.find(x => x.id === itemId);
+      if (!currentUser || !item || !canAccessItem(item)) return;
       const textInput = document.getElementById(`chat-text-${itemId}`);
       const urlInput = document.getElementById(`chat-url-${itemId}`);
       const text = textInput.value.trim();
@@ -810,6 +848,12 @@
       delete pendingChatImages[itemId];
       textInput.value = '';
       urlInput.value = '';
+    };
+
+    window.deleteChatMessage = async (msgId, msgUserKey) => {
+      if (!currentUser) return;
+      if (currentUser.role !== 'admin' && currentUser.key !== msgUserKey) return;
+      await deleteDoc(doc(db, "item_chats", msgId));
     };
 
     function getSortedItems() {
@@ -829,20 +873,28 @@
       const loginBtn = document.getElementById('loginBtn');
       const logoutBtn = document.getElementById('logoutBtn');
       const secretInput = document.getElementById('secretInput');
-      const adminPanel = document.getElementById('adminPanel');
+      const creatorPanel = document.getElementById('creatorPanel');
+      const adminPointsSection = document.getElementById('adminPointsSection');
+      const seedBtn = document.getElementById('seedBtn');
+      const adminAudioControls = document.getElementById('adminAudioControls');
+
+      const isAdmin = currentUser?.role === 'admin';
 
       if (currentUser) {
         const prof = profiles[currentUser.key] || {};
         avatarWrap.innerHTML = avatarHtml(currentUser.key, currentUser.name);
         userStatus.textContent = currentUser.name;
-        userRoleText.textContent = currentUser.role === 'admin' ? 'Администратор' : 'Участник';
+        userRoleText.textContent = isAdmin ? 'Администратор' : 'Участник';
         pointsBox.style.display = 'block';
         pointsBox.textContent = `${prof.points ?? STARTING_POINTS} ★`;
         avatarBtn.style.display = 'block';
         loginBtn.style.display = 'none';
         secretInput.style.display = 'none';
         logoutBtn.style.display = 'block';
-        adminPanel.classList.toggle('open', currentUser.role === 'admin');
+        creatorPanel.classList.add('open');
+        adminPointsSection.style.display = isAdmin ? 'block' : 'none';
+        seedBtn.style.display = isAdmin ? 'inline-block' : 'none';
+        adminAudioControls.style.display = isAdmin ? 'flex' : 'none';
 
         const sel = document.getElementById('pointsUserSelect');
         const prev = sel.value;
@@ -857,11 +909,14 @@
         loginBtn.style.display = 'inline-block';
         secretInput.style.display = 'inline-block';
         logoutBtn.style.display = 'none';
-        adminPanel.classList.remove('open');
+        creatorPanel.classList.remove('open');
+        adminPointsSection.style.display = 'none';
+        seedBtn.style.display = 'none';
+        adminAudioControls.style.display = 'none';
       }
 
       document.getElementById('sectionTitle').textContent = TAB_LABELS[currentTab];
-      document.getElementById('adminHeading').textContent = `Добавить запись в раздел «${TAB_LABELS[currentTab]}»`;
+      document.getElementById('creatorHeading').textContent = `Добавить запись в раздел «${TAB_LABELS[currentTab]}»`;
 
       const items = getSortedItems();
       document.getElementById('sectionCount').textContent = `${items.length} зап.`;
@@ -876,25 +931,48 @@
         const subTab = cardSubTabs[item.id] || 'votes';
         const cover = steamCoverUrl(item);
         const appId = (item.steamAppId || '').replace(/\D/g, '');
-        const q = encodeURIComponent(item.title || '');
-        const tags = (item.genres || '').split(',').map(s => s.trim()).filter(Boolean);
+        const cleanTitle = (item.title || '').trim();
+        const q = encodeURIComponent(cleanTitle);
+
+        const statusKey = STATUS_LABELS[item.status] ? item.status : 'waiting';
+        const canManageItem = currentUser && (isAdmin || item.addedByKey === currentUser.key);
+        const participants = getItemParticipants(item);
+        const totalMembers = participants.length;
+        const hasAccess = canAccessItem(item);
+        const isMember = currentUser && participants.includes(currentUser.key);
+
         const itemVotes = reactions[item.id] || {};
+        const validVotes = Object.entries(itemVotes).filter(([k]) => participants.includes(k));
+        const votesCount = validVotes.length;
         const myVote = currentUser ? itemVotes[currentUser.key]?.status : '';
-        const votesCount = Object.keys(itemVotes).length;
         const itemChats = chats[item.id] || [];
+
+        const tags = (item.genres || '').split(',').map(s => s.trim()).filter(Boolean);
+
+        const membersChipsHtml = participants.map(k => {
+          const name = profiles[k]?.name || USERS[k]?.name || k;
+          const canKick = currentUser && (isAdmin || k === currentUser.key);
+          return `
+            <span class="member-chip">
+              ${avatarHtml(k, name, 'sm')}
+              <span>${escapeHtml(name)}</span>
+              ${canKick ? `<button class="member-remove" title="Убрать" onclick="leaveItem('${item.id}','${k}')">×</button>` : ''}
+            </span>
+          `;
+        }).join('');
 
         const votesHtml = `
           <div class="votes-head">
             <span>Голоса участников</span>
-            <span class="votes-counter">${votesCount}/${TOTAL_USERS}</span>
+            <span class="votes-counter">${votesCount}/${totalMembers}</span>
           </div>
-          ${currentUser ? `
+          ${hasAccess ? `
             <div class="vote-buttons">
               ${VOTE_OPTIONS.map(v => `<button class="vote-btn ${myVote === v ? 'active' : ''}" onclick="setVote('${item.id}','${v}')">${v}</button>`).join('')}
             </div>
-          ` : ''}
+          ` : '<div style="font-size:12px;color:#6b5644;margin-bottom:6px;">Голосование доступно только участникам карточки.</div>'}
           <div class="votes-list">
-            ${Object.entries(itemVotes).map(([k, r]) => `
+            ${validVotes.map(([k, r]) => `
               <div class="vote-row">
                 <span class="vote-user">${avatarHtml(k, r.userName, 'sm')}<b>${escapeHtml(profiles[k]?.name || r.userName)}</b></span>
                 <span>${escapeHtml(r.status)}</span>
@@ -905,18 +983,24 @@
 
         const chatHtml = `
           <div class="chat-box">
-            ${itemChats.map(m => `
-              <div class="chat-msg">
-                <div class="chat-msg-head">
-                  <span class="vote-user">${avatarHtml(m.userKey, m.userName, 'sm')}<b>${escapeHtml(profiles[m.userKey]?.name || m.userName)}</b></span>
-                  <span>${formatDate(m.createdAt)}</span>
+            ${itemChats.map(m => {
+              const canDelMsg = currentUser && (isAdmin || currentUser.key === m.userKey);
+              return `
+                <div class="chat-msg">
+                  <div class="chat-msg-head">
+                    <span class="vote-user">${avatarHtml(m.userKey, m.userName, 'sm')}<b>${escapeHtml(profiles[m.userKey]?.name || m.userName)}</b></span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                      <span>${formatDateTime(m.createdAt)}</span>
+                      ${canDelMsg ? `<button class="member-remove" title="Удалить сообщение" onclick="deleteChatMessage('${m.id}','${m.userKey}')">×</button>` : ''}
+                    </span>
+                  </div>
+                  ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+                  ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" alt="вложение" />` : ''}
                 </div>
-                ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
-                ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" alt="вложение" />` : ''}
-              </div>
-            `).join('') || '<div style="color:#6b5644;">Сообщений пока нет — напишите первым.</div>'}
+              `;
+            }).join('') || '<div style="color:#6b5644;">Сообщений пока нет — напишите первым.</div>'}
           </div>
-          ${currentUser ? `
+          ${hasAccess ? `
             <div class="chat-form">
               <div class="chat-form-row">
                 <input type="text" id="chat-text-${item.id}" placeholder="Написать в чат..." />
@@ -930,22 +1014,37 @@
               </div>
               ${pendingChatImages[item.id] ? `<div style="font-size:11px;color:#1f7a46;">Фото прикреплено к отправке</div>` : ''}
             </div>
-          ` : ''}
+          ` : '<div style="font-size:12px;color:#6b5644;">Чат открыт только для участников карточки (сообщения прошлых участников сохраняются).</div>'}
         `;
 
         return `
           <article class="card">
             <div class="card-head">
-              <h2>${escapeHtml(item.title)}</h2>
-              ${currentUser?.role === 'admin' ? `<button class="btn danger" onclick="deleteItem('${item.id}')">Удалить</button>` : ''}
+              <div class="card-title-group">
+                <h2>${escapeHtml(cleanTitle)}</h2>
+                <span class="status-badge ${statusKey}">${escapeHtml(STATUS_LABELS[statusKey])}</span>
+              </div>
+              <div class="card-actions">
+                ${canManageItem ? `
+                  <select style="padding:4px 7px;font-size:12px;" onchange="changeItemStatus('${item.id}', this.value)">
+                    ${Object.entries(STATUS_LABELS).map(([k, lbl]) => `<option value="${k}" ${k === statusKey ? 'selected' : ''}>${lbl}</option>`).join('')}
+                  </select>
+                  <button class="btn danger" onclick="deleteItem('${item.id}')">Удалить</button>
+                ` : ''}
+              </div>
             </div>
             ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ''}
             <div class="card-meta-line">
               <span class="players-pill">👥 ${escapeHtml(item.players || '1–4 игрока')}</span>
-              <span>Добавил: <b>${escapeHtml(item.addedBy || '—')}</b> · ${formatDate(item.createdAt)}</span>
+              <span>Добавил: <b>${escapeHtml(item.addedBy || '—')}</b> · ${formatDateTime(item.createdAt)}</span>
+            </div>
+            <div class="members-bar">
+              <b>Участники:</b>
+              ${membersChipsHtml || '<span style="color:#6b5644;">нет</span>'}
+              ${currentUser && !isMember ? `<button class="btn teal sm" onclick="joinItem('${item.id}')">+ Вступить</button>` : ''}
             </div>
             <div class="steam-banner">
-              ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" />` : '<span style="color:#f8f0df;font-family:sans-serif;font-size:13px;">Нет обложки Steam</span>'}
+              ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(cleanTitle)}" />` : '<span style="color:#f8f0df;font-family:sans-serif;font-size:13px;">Нет обложки Steam</span>'}
             </div>
             <div class="price-box">
               <span>
@@ -960,13 +1059,13 @@
             ${tags.length ? `<div class="tags-row">${tags.map(t => `<span class="card-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
             <div class="links-row">
               <a class="ext-link" href="https://plati.market/search/${q}" target="_blank" rel="noopener noreferrer">Plati.ru ↗</a>
-              <a class="ext-link" href="https://ggsel.net/catalog/product?search=${q}" target="_blank" rel="noopener noreferrer">GGSel ↗</a>
+              <a class="ext-link" href="https://ggsel.net/catalog/product?name=${q}" target="_blank" rel="noopener noreferrer">GGSel ↗</a>
               <a class="ext-link" href="https://www.youtube.com/results?search_query=${q}+trailer" target="_blank" rel="noopener noreferrer">YT Трейлер ↗</a>
               <a class="ext-link" href="https://www.youtube.com/results?search_query=${q}+gameplay" target="_blank" rel="noopener noreferrer">YT Геймплей ↗</a>
               ${appId ? `<a class="ext-link" href="https://steamdb.info/app/${appId}/" target="_blank" rel="noopener noreferrer">SteamDB ↗</a>` : ''}
             </div>
             <div class="card-tabs">
-              <button class="subtab-btn ${subTab === 'votes' ? 'active' : ''}" onclick="setCardSubTab('${item.id}','votes')">Голоса (${votesCount}/${TOTAL_USERS})</button>
+              <button class="subtab-btn ${subTab === 'votes' ? 'active' : ''}" onclick="setCardSubTab('${item.id}','votes')">Голоса (${votesCount}/${totalMembers})</button>
               <button class="subtab-btn ${subTab === 'chat' ? 'active' : ''}" onclick="setCardSubTab('${item.id}','chat')">Чат (${itemChats.length})</button>
             </div>
             <div>${subTab === 'chat' ? chatHtml : votesHtml}</div>
@@ -974,6 +1073,8 @@
         `;
       }).join('');
     }
+
+    renderParticipantsPicker();
   </script>
 </body>
 </html>
